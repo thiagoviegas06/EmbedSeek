@@ -58,6 +58,8 @@ A classifier can't learn "threat" from one example, and reweighting can't recove
 
 **Hypothesis:** different embeddings capture complementary neighborhoods, and an adaptive policy can exploit that to find more diverse positives under a fixed labeling budget. This is a testable hypothesis, not an assumed outcome. It fails if all embeddings return the same neighbors, if feedback is too sparse, or if multi-encoder costs dominate. **A carefully characterized negative result is an acceptable outcome.**
 
+**RQ3 so far (Dec 2): no.** A bandit choosing among encoders does not beat a fixed encoder, but pooling encoders in the warm start helps where they disagree ([docs/14](docs/14_final_week_plan.md) §2).
+
 ## 3. Approach
 
 The pipeline has two stages. **We vary only stage 1.** Stage 2 is identical for every method, so any difference in classifier quality comes from *which* records were labeled.
@@ -98,10 +100,11 @@ No record is labeled twice. Encoders are never fine-tuned.
 | **Random** | Uniform sample: the current practice | No | ✅ implemented |
 | **Query-seeded** | Top-B records by cosine similarity to an embedded predicate phrasing | No (one shot) | ✅ implemented |
 | **LTS-lite** (competing baseline) | Simplified [Barbosa et al.](docs/papers/02_barbosa2025_lts_wildlife.md): Thompson sampling over k-means **clusters** of one embedding | Yes | ✅ implemented |
-| **Positive-anchor** | Neighbors of positives already found ([SEALS](docs/papers/03_coleman2022_seals.md) / [AnchorAL](docs/papers/04_lesci2024_anchoral.md)), with diverse anchors and an exploration fraction | Yes | 🔜 next |
-| **Diversity-aware** | Spread picks across regions among likely positives | Partly | 🔜 planned |
-| **Fusion baselines** | Query/anchor search over concatenated or rank-fused embeddings | Partly | 🔜 planned |
-| **EmbedSeek bandit** (ours) | Thompson sampling over **embedding spaces** | Yes | 🔜 planned (Week 5 go/no-go) |
+| **Query warm start** | Label the rows most similar to example sentences first, then hand over to any sampler | No | ✅ implemented; the biggest effect ([docs/11](docs/11_bandit_results_and_next_directions.md), [docs/12](docs/12_varied_warm_start.md)) |
+| **Positive-anchor** | Neighbors of positives already found ([SEALS](docs/papers/03_coleman2022_seals.md) / [AnchorAL](docs/papers/04_lesci2024_anchoral.md)), with diverse anchors and an exploration fraction | Yes | ❌ to do (§7, item 6) |
+| **Diversity-aware** | Spread picks across regions among likely positives | Partly | ⏸ not in the plan to Dec 10 ([docs/13](docs/13_handout_gaps_and_new_datasets.md)) |
+| **Fusion baselines** | Query/anchor search over concatenated or rank-fused embeddings | Partly | ⏸ not in the plan to Dec 10 ([docs/13](docs/13_handout_gaps_and_new_datasets.md)) |
+| **EmbedSeek bandit** (ours) | Thompson sampling over **embedding spaces**, then over clusters inside the chosen one | Yes | ✅ implemented; ties LTS-lite, reported as a negative result ([docs/11](docs/11_bandit_results_and_next_directions.md)) |
 
 The key comparison is **not** bandit vs random, which is easy to win. It's **the bandit vs the best fixed single-embedding sampler, LTS-lite (bandit over clusters) and fusion**. That separates "having a bandit" from "bandit arms = embedding spaces".
 
@@ -110,8 +113,9 @@ The key comparison is **not** bandit vs random, which is easy to win. It's **the
 | Dataset | Role | Predicates | Status |
 |---|---|---|---|
 | **Jigsaw Toxic Comments** (Wikipedia talk pages, 160K train / 64K scored test) | Naturally rare classes with human labels | `threat` (0.30%), `identity_hate` (0.88%) | ✅ downloaded, split, embedded |
-| **MTEB classification** | Controlled pools at 20 / 5 / 1 / 0.5 / 0.1% prevalence | TBD | 🔜 |
-| **BEIR** (SciFact or FiQA) | Query–document relevance with extremely sparse positives | Query = predicate | 🔜 |
+| **Amazon Polarity** (MTEB, 400K reviews) | Reproduce Chung et al.; controlled pools at 50 / 20 / 5 / 1 / 0.5 / 0.1% positives | "the review is negative" | 🔄 split and tested; embedding job failed, re-run (§7, to do item 1) |
+| **Banking77** (MTEB, 13K customer questions, 77 intents) | Nuanced predicates: one intent vs close siblings | 4 intents, ≈ 1.5% each | 🔄 split and tested; embedding job failed, re-run (§7, to do item 1) |
+| ~~BEIR~~ | Dropped: about one relevant document per query is too few to train a proxy | | ✖ |
 
 **Jigsaw splits** (frozen, `scripts/make_splits.py`, seed 42):
 
@@ -144,30 +148,144 @@ C_adaptive = Σₘ C_embed,m + C_index + C_sample + B · c_LLM + C_train + C_inf
 
 ## 7. Current status and results
 
-### Status (2026-11-19)
+**As of 2026-12-02. Due Dec 10; experiments freeze Dec 7 ([docs/14](docs/14_final_week_plan.md)).** Teammates: start with [TEAMMATES.md](TEAMMATES.md).
+- **Results so far come from one dataset,** Jigsaw (threat 0.30%, identity_hate 0.88%).
+- **No LLM has labeled anything yet.** The human labels stand in for the LLM.
+- **The two new datasets are blocked** on a failed embedding job ([To do](#to-do-in-priority-order), item 1).
 
-**Done:**
-- Harness, frozen splits, and the random, query-seeded, LTS-lite and full-label ceiling baselines on Jigsaw.
-- Embeddings for MiniLM, mpnet and bge on an NYU HPC A100 (setup and timings in [HPC.md](HPC.md)).
-- 95% bootstrap CIs on every result, plus paired comparisons that cover both test-set and sampler-seed noise.
-- Encoder diagnostics: bge has the highest ceiling (F1 0.48 threat, 0.52 identity_hate). [docs/10](docs/10_encoder_diagnostics.md)
-- The two-level bandit (encoder → cluster) with its ablations and controls, run with bge and MiniLM as proxy embeddings. [docs/11](docs/11_bandit_results_and_next_directions.md)
-- A varied warm start: five example sentences per predicate against one, across one or three encoders. [docs/12](docs/12_varied_warm_start.md)
+### Where we are against the handout
 
-**Findings from the bandit runs** (paired 95% CIs, 10 seeds):
-1. **A query warm start is the biggest lever.** Labeling 75 rows nearest a hand-written example sentence first lifts threat F1 at B = 100 from ≈ 0.02 to ≈ 0.41, against a ceiling of 0.48.
-2. **Cluster search after the warm start adds value.** It beats the warm start followed by random rows (+0.05 F1 at B = 1000) and pure query search.
-3. **Choosing the encoder online does not work.** The two-level bandit ties single-encoder LTS-lite given the same warm start. The best encoder depends on the predicate (bge for threat, MiniLM for identity_hate), but the bandit can't tell, even with a positives-per-batch reward.
-4. **Variety beats count.** Methods that find more positives often get lower F1 (query search on bge: 218 threats, F1 0.37; LTS-lite on bge with warm start: 114 threats, F1 0.48). A reward that counts positives optimises the wrong target.
+The course handout (Project 6) asks for three things: a clear claim, a reproducible benchmark, and evidence on at least three datasets with human labels. Our main question is Direction B (finding positives cheaply); Direction E (the cost model) gets one finding. Decided Dec 2 ([docs/14](docs/14_final_week_plan.md) §1).
 
-**Findings from the varied warm start** ([docs/12](docs/12_varied_warm_start.md)):
-1. **It depends on the predicate.** Five sentences across three encoders help identity_hate, most at small budgets (+0.04 to +0.08 F1 at B = 100, with lower seed spread), and hurt threat (−0.02 to −0.05), where the new sentences find 40% fewer warm positives.
-2. **The best method at B = 1000 is unchanged:** LTS-lite on bge for threat, LTS-lite on MiniLM for identity_hate, both with the single sentence.
-3. **"Variety beats count" needs a qualifier.** Within warm start + follower methods, positives found still tracks F1 at B ≥ 500. Variety helps when it does not cost many positives.
+| Handout asks for | Status | Where |
+|---|---|---|
+| 3+ datasets: one reproducing Chung et al., one naturally rare, one with a nuanced predicate | ⚠️ **1 of 3.** Jigsaw is done. Amazon Polarity and Banking77 are split and tested, but not embedded | [docs/13](docs/13_handout_gaps_and_new_datasets.md) §2; to do, items 1 and 3 |
+| B: cluster bandit in the style of LTS, with a logistic-regression proxy | ✅ Done | [docs/11](docs/11_bandit_results_and_next_directions.md) |
+| B: start the search from the query (our "warm start") | ✅ Done, in three rounds of experiments | [docs/06](docs/06_baseline_results.md), [docs/11](docs/11_bandit_results_and_next_directions.md), [docs/12](docs/12_varied_warm_start.md) |
+| B: search around positives already found (SEALS, AnchorAL) | ❌ Not built; cut, named as future work | [docs/14](docs/14_final_week_plan.md) §1 |
+| B: have an LLM write example positives or keyword rules to start the search | ❌ Not done. We only have hand-written sentences; cut, named as future work | [docs/14](docs/14_final_week_plan.md) §1 |
+| B metric: positives found per label | ✅ Every run | `results/*.csv`, column `n_pos` |
+| B metric: final F1 on human labels | ✅ With 95% CIs over test rows and 10 seeds | `results/*.csv`, `results/*_pairs_*.csv` |
+| B metric: how many distinct kinds of positives are found | ⚠️ Only an embedding distance (`pos_spread`) | To do, item 6 (optional) |
+| E: every cost, and break-even points by table size and share of positives | ⚠️ Only embedding and sampling times are recorded | To do, item 4 |
+| Labels from a real LLM, checked against human labels (the proposal promised a small run) | ❌ Not done; cut, stated as a limitation | [docs/14](docs/14_final_week_plan.md) §1 |
+| A short paper with a clear claim | ⚠️ Claim drafted below; it rests on one dataset | To do, item 5 |
 
-**Now:** per-sentence hit counts and a mixed warm start (original sentence plus variants), then more varied picks inside clusters, a third predicate, and the screening sweep. Plan: [docs/11](docs/11_bandit_results_and_next_directions.md) §3, [docs/12](docs/12_varied_warm_start.md) §5.
+### Done
 
-### First baselines (Week 2)
+- **Benchmark:**
+  - Frozen Jigsaw splits.
+  - 83 tests covering leakage, data integrity and sampler correctness, all passing. Two skip until the new datasets are embedded.
+  - Repeat runs reproduce identical numbers.
+- **Embeddings:** MiniLM, mpnet and bge for Jigsaw, computed on an NYU HPC A100 ([HPC.md](HPC.md)).
+- **Baselines:** random, query search, LTS-lite, and the ceiling from training on every pool label ([docs/06](docs/06_baseline_results.md)).
+- **Encoder diagnostics:** ceilings, cluster overlap and query overlap across the three encoders ([docs/10](docs/10_encoder_diagnostics.md)).
+- **Warm start with LTS-lite, and the two-level bandit** (pick an encoder, then a cluster), each with matched controls ([docs/11](docs/11_bandit_results_and_next_directions.md)).
+- **Varied warm start:** five sentences against one, through one encoder or three ([docs/12](docs/12_varied_warm_start.md)).
+- **Handout check, and two new datasets split and tested** ([docs/13](docs/13_handout_gaps_and_new_datasets.md)):
+  - Amazon Polarity at six shares of positives.
+  - Banking77 with four proposed intents.
+
+### Results so far (Jigsaw)
+
+**How to read the numbers:**
+- F1 is measured on the held-out test set, using the bge embedding as the proxy's features.
+- Each result averages 10 seeds, at budgets of 100 to 1,000 labels.
+- "Significant" means the paired 95% CI excludes 0.
+
+1. **Random sampling fails when positives are rare.**
+   - On threat with 500 labels or fewer, only 20–70% of random runs produce a classifier at all.
+   - With 1,000 random labels, threat F1 reaches 0.29.
+2. **The warm start is the biggest effect.** It labels the 75 rows most similar to one example sentence first, then hands over to any sampler. Warm minus cold, test F1 (bold = significant):
+
+   | Method | Predicate | 100 labels | 250 | 500 | 1,000 |
+   |---|---|---|---|---|---|
+   | LTS-lite, bge | threat | **+0.37** | **+0.28** | **+0.22** | **+0.15** |
+   | LTS-lite, bge | identity_hate | **+0.28** | **+0.18** | +0.09 | −0.03 |
+   | LTS-lite, MiniLM | identity_hate | **+0.22** | **+0.12** | **+0.10** | +0.03 |
+   | Random rows | threat | **+0.40** | **+0.29** | **+0.27** | **+0.12** |
+
+   - On threat, the warm start wins at every budget.
+   - On identity_hate, the gain fades by 500–1,000 labels.
+   - Wording matters: a sentence written like a comment finds 22× more threats than a description of the predicate.
+3. **Cluster search after the warm start helps.**
+   - Warm-start LTS-lite on bge reaches threat F1 0.48 at 1,000 labels, equal to the ceiling from all 143K pool labels.
+   - The bandit with a warm start beats warm start + random rows at 1,000 labels: +0.05 F1 on threat, +0.045 on identity_hate.
+4. **Choosing the encoder online doesn't help.** This is a negative result.
+   - The two-level bandit ties single-encoder LTS-lite when both get the same warm start.
+   - The best encoder depends on the predicate: bge for threat, MiniLM for identity_hate.
+   - A reward that counts positives can't tell which encoder gives the better proxy.
+5. **More positives don't always give a better proxy.**
+   - Query search on bge finds 218 threats and scores F1 0.37. Warm-start LTS-lite finds 114 and scores 0.48.
+   - Within warm start + follower methods, though, more positives still means higher F1 at 500 labels and up.
+6. **Five warm-start sentences instead of one: the effect depends on the predicate.**
+   - identity_hate improves: +0.04 to +0.08 F1 at 100 labels, and results are steadier across seeds.
+   - threat gets worse: −0.02 to −0.05, because the warm rows contain 40% fewer threats.
+   - The best method at 1,000 labels doesn't change.
+7. **The ceiling is low.** Even trained on all 143K pool labels, the bge proxy reaches only F1 0.48 on threat and 0.52 on identity_hate. Better sampling can't go past this.
+8. **Cost, so far:**
+   - A full 1,000-label LTS-lite run takes a median of 6–21 s on 8 CPUs (at most about 40 s). LTS retrains BERT every round.
+   - Embedding the 143K pool rows takes 47–225 GPU-seconds per encoder.
+   - On threat, warm-start LTS-lite with 100 labels (F1 0.41) beats random sampling with 1,000 (0.29).
+   - On identity_hate, random sampling with 1,000 labels (0.40) nearly matches warm-start LTS-lite on bge at 1,000 (0.42).
+
+**The claim we can make now:** at very low prevalence, starting the search from the query is what makes LTS-style sampling work with a cheap logistic-regression proxy, most of all when labels are scarce. Choosing among embedding models online adds nothing on top of that. We need the two new datasets before claiming it generalises.
+
+**Result files.** The plain files have one row per run; the `*_pairs_*` files hold paired differences between methods, with CIs. `<proxy>` is `bge-base-en-v1.5` or `all-MiniLM-L6-v2`.
+
+| File | Contents |
+|---|---|
+| `results/baselines_all-MiniLM-L6-v2.csv`, `results/lts_lite_all-MiniLM-L6-v2.csv` | Week 2 baselines (MiniLM only) |
+| `results/encoder_diagnostics.csv` | Ceilings and overlaps for each encoder |
+| `results/bandit_<proxy>.csv`, `results/bandit_pairs_<proxy>.csv` | Warm vs cold start, LTS-lite, the two-level bandit and its controls (jobs 23547044 and 23607041) |
+| `results/warm_start_<proxy>.csv`, `results/warm_start_pairs_<proxy>.csv` | Varied warm start (job 23664198) |
+
+### To do, in priority order
+
+The day-by-day plan, lanes and fallbacks are in [docs/14](docs/14_final_week_plan.md).
+
+1. **Re-run the embedding job, bge first.**
+   - Job 23766676 failed on all three tasks: an interactive session had the overlay `/scratch/tjv235/neuro3.ext3` open read-write.
+   - Close that session, then submit from a login node (docs/14 §4).
+   - Then derive the Amazon levels and run the tests.
+2. **Commit the Nov 19 and Dec 2 work:**
+   - The split scripts, `derive_prevalence_levels.py` and `tests/test_datasets.py`.
+   - The changes to `embed.py` and `embed.sbatch`.
+   - docs/13 and docs/14.
+3. **Run the new datasets:**
+   - Write five example sentences per predicate.
+   - Write a runner for random, query search, LTS-lite cold and warm, warm start + random rows, and the ceiling.
+   - Check that random sampling at the 50% level comes close to the ceiling (Chung et al.'s main result).
+4. **Cost model (Direction E), one finding:**
+   - Training and inference times, and an assumed price per label.
+   - The labels needed to reach 90% of the ceiling.
+   - The break-even share of positives, from the Amazon levels.
+5. **Write-up and presentation (due Dec 10):**
+   - Present RQ3 as "combine, don't choose" (docs/14 §2).
+   - Read Attenberg & Provost (KDD 2010) before citing it.
+   - Say that on identity_hate the warm start's gain fades by 1,000 labels.
+6. **Optional:**
+   - The combine test on the new datasets (a three-encoder warm start).
+   - Distinct kinds of positives on Jigsaw, from the other human labels.
+
+**Cut, named as future work in the paper:**
+- Search around positives already found (SEALS/AnchorAL).
+- An LLM in the loop, or a run with a real LLM labeler.
+- A bandit over sampling strategies, or an F1-aligned bandit reward.
+- Per-sentence counts and the PCA/UMAP figures.
+
+**Decided Dec 2:**
+- B is the main direction, and E gets one finding.
+- RQ3 is reframed as "combine, don't choose".
+- The new datasets are embedded with bge first; MiniLM is the fallback.
+
+**Still open** (docs/14 §6):
+- Who owns each lane.
+- Whether to keep the four Banking77 intents.
+- The paper's format and length.
+- Who writes the example sentences.
+
+### Week 2 baselines (kept for history; MiniLM only)
 
 Harness, frozen splits, MiniLM embeddings (4.3 min for 223K comments on Apple MPS), and the random, query-seeded, LTS-lite and full-label ceiling baselines on Jigsaw.
 
@@ -238,19 +356,25 @@ After step 3, `data/jigsaw/splits/split_stats.json` should match the split table
 ├── src/embedseek/                      the harness (import as `embedseek`)
 │   ├── data.py                         load frozen splits + cached embeddings
 │   ├── proxy.py                        shared proxy: LR, val threshold, test metrics
-│   └── samplers.py                     random, query_seeded, lts_lite
+│   └── samplers.py                     random, query_seeded, multi_query, lts_lite, hierarchical_lts
 ├── scripts/                            entry points
 │   ├── profile_jigsaw.py               dataset profiling
-│   ├── make_splits.py                  dedup, leakage removal, frozen splits
+│   ├── make_splits.py                  dedup, leakage removal, frozen splits (Jigsaw)
+│   ├── make_splits_amazon.py           Amazon Polarity splits at six shares of positives
+│   ├── make_splits_banking77.py        Banking77 splits, one 0/1 column per intent
+│   ├── derive_prevalence_levels.py     slice the lower Amazon levels' embeddings from pct50
 │   ├── embed.py                        cache embeddings for any sentence-transformers model
 │   ├── run_baselines.py                ceiling, random, query-seeded
 │   ├── run_lts_lite.py                 competing baseline
+│   ├── encoder_diagnostics.py          ceilings and overlaps per encoder (docs/10)
+│   ├── run_bandit.py                   warm start, LTS-lite, two-level bandit and controls (docs/11)
+│   ├── run_warm_start.py               varied warm start (docs/12)
 │   ├── plot_baselines.py               results figure
 │   ├── filter_recall.py                screening diagnostic: positives reachable in the top-s rows
 │   ├── plot_metrics_reference.py       figures for docs/08_metrics_reference.md
 │   ├── make_method_figure.py           method overview diagram → docs/figures/method_overview.svg
 │   └── hpc/                            Slurm embedding job, env setup, split verification, bundling
-├── tests/                              pytest suite (56 tests)
+├── tests/                              pytest suite (83 tests)
 ├── results/                            CSVs + figures (committed)
 ├── docs/                               plan, notes, results (see §13)
 ├── papers/                             links to cited papers (PDFs not committed)
@@ -286,13 +410,14 @@ To add a **new embedding**: run `scripts/embed.py` with any sentence-transformer
 
 ## 11. Testing and reproducibility
 
-`pytest tests -q` runs 16 checks in about 10 seconds:
+`pytest tests -q` runs 83 checks in about 2 minutes. Two skip until the Amazon Polarity and Banking77 embeddings exist.
 
 | Group | What it guarantees |
 |---|---|
 | **Leakage** | Samplers only see labels they requested; shuffling test labels never moves the threshold; no ID or text overlap across splits; no unscored test rows |
 | **Integrity** | Split counts match `split_stats.json`; validation prevalence matches the pool; embeddings are row-aligned with texts (spot-checked by re-encoding) and unit-normalized |
 | **Correctness** | Random is seeded and matches the expected binomial positive rate; query-seeded returns the true top-B; LTS-lite exploits a planted positive cluster; the proxy handles zero-positive samples and learns separable data |
+| **New datasets** | Amazon Polarity and Banking77 splits: IDs and text disjoint across splits; counts match `split_stats.json`; val and test prevalence match the pool; the Amazon levels are nested and on target. Once embedded: rows aligned and normalized, derived levels are exact slices of pct50 |
 
 **Reproducibility:** fixed split seed (42), per-run seeds 0–9, pinned dependency versions, cached embeddings with timing metadata (`meta.json`), and every result CSV records model, label, sampler, variant, budget and seed.
 
@@ -336,7 +461,10 @@ To add a **new embedding**: run `scripts/embed.py` with any sentence-transformer
 | [docs/09_hpc.md](docs/09_hpc.md) | Running embedding jobs on the NYU HPC cluster (Slurm), copying data up and back |
 | [docs/10_encoder_diagnostics.md](docs/10_encoder_diagnostics.md) | Do MiniLM, mpnet and bge find different positives? Ceilings, cluster and query overlap; proxy-embedding choice |
 | [docs/11_bandit_results_and_next_directions.md](docs/11_bandit_results_and_next_directions.md) | Two-level bandit results, what the warm start is, why variety beats count, next directions |
-| [docs/12_varied_warm_start.md](docs/12_varied_warm_start.md) | **Current:** five example sentences vs one in the warm start; predicate-dependent effect; next steps |
+| [docs/12_varied_warm_start.md](docs/12_varied_warm_start.md) | Five example sentences vs one in the warm start; predicate-dependent effect; related work |
+| [docs/13_handout_gaps_and_new_datasets.md](docs/13_handout_gaps_and_new_datasets.md) | Check against the course handout; Amazon Polarity and Banking77 splits |
+| [docs/14_final_week_plan.md](docs/14_final_week_plan.md) | **Current:** final week plan (Dec 2–10), decisions, RQ3 as combine-not-choose with CIs, commands and fallbacks |
+| [TEAMMATES.md](TEAMMATES.md) | **Start here if you are joining this week:** who does what, the example sentences brief, the cost model brief |
 | [HPC.md](HPC.md) | Handoff for continuing on the NYU Torch cluster: rules, task queue, status log |
 | [docs/papers/00_index.md](docs/papers/00_index.md) | Notes on the 5 cited papers + synthesis |
 | [docs/proposal_reference_fixes.md](docs/proposal_reference_fixes.md) | Corrected proposal reference list + BibTeX |

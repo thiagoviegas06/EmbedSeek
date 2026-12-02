@@ -6,6 +6,7 @@
 - **threat:** the lost positives cost 0.02–0.05 F1.
 - **The best method at B = 1000 is unchanged** on both predicates.
 - **docs/11's "variety beats count" needs a qualifier:** among warm start + follower methods, positives found still tracks F1 at B ≥ 500.
+- **The warm start is our adaptation of known practice,** not a new method. See §6 for prior work and what we can claim.
 
 **Run:** Slurm job 23664198 (62 min on 8 CPUs), plan in [docs/11](11_bandit_results_and_next_directions.md) §3.1.
 - Settings: cached k-means clusters (k = 50, same hashes as the bandit runs), 10 seeds, B ∈ {100, 250, 500, 1000}, proxy embeddings bge and MiniLM.
@@ -168,3 +169,32 @@ A better reading of both experiments: **variety helps when it does not cost many
 - **5s-3enc:** more robust to one phrasing, best at small budgets on identity_hate, with lower seed spread. Ties at B = 1000; costs up to 0.05 F1 on threat.
 - **1s:** best at B = 1000 on both predicates.
 - The mixed warm start (item 2) may make the choice moot.
+
+## 6. Related work: where the warm start comes from
+
+**Short version:** the warm start used here is our design, but seeding a learner with search results is established practice. The write-up should present it as an adaptation, not a new method.
+
+**How it arose in this project:**
+- **The course handout** (Project 6, Direction B) lists "seeding the search with the embedding of the query prompt itself" as an idea to try. It is an expected idea, so the evidence is what we contribute.
+- **The proposal** had query-seeded retrieval only as a baseline, sampler (b).
+- **The Week 2 baselines** ([docs/06](06_baseline_results.md), findings 2 and 8) showed that query search finds far more positives than random. Phrasing the query like a comment ("I am going to find you and kill you.") finds 22× more threats than a description of the predicate (179 against 8 at B = 1000). docs/06 concluded that the bandit needs a warm start, since LTS's own paper does not address the cold start.
+- **[docs/07](07_updated_direction.md)** made it the `warm_start` option of the two-level bandit.
+- **[docs/11](11_bandit_results_and_next_directions.md)** added size-matched controls, and this doc adds the multi-sentence, multi-encoder version.
+
+**Prior work:**
+
+| Work | What it does | Relation to our warm start |
+|---|---|---|
+| SEALS [Coleman et al. 2022] ([notes](papers/03_coleman2022_seals.md)) | Starts active learning from a seed set with 5 known positives, and restricts candidates to nearest neighbours of labeled rows | Assumes the seed positives are given. Our warm start has to find them from a query |
+| AnchorAL [Lesci & Vlachos 2024] ([notes](papers/04_lesci2024_anchoral.md)) | Starts from a seed set (5 per minority class); each round retrieves neighbours of diverse labeled anchors | Seed also given. Its "missed cluster effect" (seed positives from one cluster keep the search there) is the problem our varied sentences target |
+| LTS [Barbosa et al. 2025] ([notes](papers/02_barbosa2025_lts_wildlife.md)) | Thompson sampling over clusters; the first round samples a random cluster | No warm start. Its keyword-sampling baseline (KBS) uses search as the whole sampler, with high precision and low recall |
+| Proxy models [Chung et al. 2026] ([notes](papers/01_chung2026_proxy_models.md)) | Offers top-K by query relevance as a sampling option | Search as the whole sampler; they found it can give a more imbalanced sample than random |
+| Attenberg & Provost, KDD 2010, "Why Label When You Can Search?" | Under extreme class imbalance, humans search for rare-class examples ("guided learning") instead of, or before, active learning | The closest prior idea, and on the handout's reading list ("Finding rare positives"). **Not yet in docs/papers: read it and check the details before citing** |
+
+**What we can claim:**
+1. **Applying a query-seeded warm start to LTS at very low prevalence** (0.3% threat), where LTS's random first round fails. With size-matched controls, it is the largest single effect: threat F1 at B = 100 goes from ≈ 0.02 to ≈ 0.41 (docs/11).
+2. **Writing the query as an example comment** rather than a predicate description, which matters with symmetric encoders such as MiniLM (22× more threats, docs/06).
+3. **The multi-sentence, multi-encoder warm start** and its predicate-dependent effect (§2).
+4. **The negative result:** choosing the encoder online adds nothing once the warm start is in place (docs/11).
+
+**Suggested wording for the write-up:** "We add a query-seeded warm start to LTS, similar to the seed sets assumed by SEALS and AnchorAL and to search-based labeling (Attenberg & Provost 2010). We show it is the main driver of performance at very low prevalence."

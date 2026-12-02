@@ -99,9 +99,9 @@ Each task writes `data/jigsaw/emb/<model>/{pool,val,test}.npy` plus `meta.json`.
   - CPU: `sbatch scripts/hpc/cpu.sbatch <script.py> [args...]` (partition `cpu_short`, 8 CPUs, 64 GB, 2 h).
   - `command.md` (untracked) lists the exact commands to run.
 - **Caches:** set `PIP_CACHE_DIR=$SCRATCH/pip_cache` and `HF_HOME=$SCRATCH/hf_cache`. All three encoders are already downloaded there.
-- **Git:** this session has no GitHub credentials. Push from a login node where you are authenticated.
+- **Git:** `origin` uses SSH (`git@github.com:thiagoviegas06/EmbedSeek.git`, switched from HTTPS on 2026-11-19). The container's `~/.ssh/id_ed25519` is registered with GitHub, so `git push` works from inside the container; HTTPS with a password does not. Setting up a key on a login node: `command.md` §8. Git has no name or email set inside the container, so set `git config user.name`/`user.email` in the repo before committing, or commits are authored `root`.
 
-## 4. Current state (2026-11-14)
+## 4. Current state (2026-11-14; later work is in the §7 status log and docs/11–13)
 
 **Done:**
 - Harness: `src/embedseek/` with `data.py`, `proxy.py`, `samplers.py` (`random_sample`, `query_seeded`, `lts_lite`).
@@ -191,6 +191,25 @@ Write results to `results/encoder_diagnostics.csv` and a short write-up in `docs
 
 **6. Screening sweep** (docs/07, "Idea 2"): s ∈ {1.0, 0.5, 0.25, 0.1}, simulated by masking (no re-embedding). Cost is charged from `meta.json` timings.
 
+Tasks 7–11 come from the handout check in [docs/13](docs/13_handout_gaps_and_new_datasets.md) (2026-11-19), in priority order. They replace the remaining docs/11–12 follow-ups (third Jigsaw predicate, mixed warm start, varied in-cluster picks).
+
+**7. New datasets: Amazon Polarity and Banking77.** 🔄 Splits built and tested 2026-11-19. ⛔ Embedding job 23766676 failed on all three tasks (overlay open read-write in an interactive session); not re-run yet.
+- *Next:* close or reopen the interactive session with the overlay `:ro`, re-submit the embedding (`command.md` §9), then `scripts/derive_prevalence_levels.py data/amazon_polarity`, then the tests.
+- *Then:* write a runner for the reduced method set (docs/13 §3, item 1). It needs one plus four example sentences per predicate.
+- *Done when:* every new dataset/predicate has random, query, LTS-lite ± warm start and the ceiling, with paired CIs.
+
+**8. Cost model (Direction E).**
+- *Inputs:* training and inference timings, an assumed price per LLM label, and labels needed to reach 90% of the ceiling.
+- *Outputs:* break-even across the share of positives (Amazon levels) and across table size (on paper), and whether extra encoders pay off against spending the same on labels.
+
+**9. Distinct kinds of positives.**
+- Runners save sampled row indices.
+- On Jigsaw, kinds are defined by co-occurring human labels.
+
+**10. Search around positives found so far** (SEALS/AnchorAL style), as a follower after the warm start, with a spy-oracle test.
+
+**11. Optional: an LLM in the loop** (LLM-written example sentences, or about 1,000 real LLM labels). This needs the humans' decision on API key and budget.
+
 ## 6. Open decisions: ask the humans, don't decide alone
 
 - **Sequence length:** each encoder's own limit (MiniLM 256, mpnet 384, bge 512) vs. capping all at 256. The current job uses each model's own limit.
@@ -264,3 +283,30 @@ Append a dated entry at the end of every working session: what you did, what's r
   - The best method is unchanged: best 5s vs best 1s ties at every budget (bge proxy).
   - Positives found still tracks F1 at B ≥ 500 within warm start + follower methods, which qualifies docs/11's "variety beats count".
   - Running: nothing. Open decision for the humans: which warm start the next experiments use (docs/12 §5). Next: per-sentence hit counts, a mixed warm start (original + variants), then varied in-cluster picks (docs/11 §3.2).
+- **2026-11-19 (Torch, handout check + new datasets):**
+  - Checked the project against the course handout (Project 6). Direction B on Jigsaw is solid, but the handout requires three datasets (we had one), and Direction E (cost model) has barely started. Plan and gap table: `docs/13_handout_gaps_and_new_datasets.md`; tasks 7–11 added to §5. docs/12 gained §6 (related work: the warm start is an adaptation of known practice).
+  - New datasets, downloaded from HF `mteb/*` into `data/<name>/raw`:
+    - **Amazon Polarity:** 400K balanced reviews; predicate "the review is negative". Split before removing positives (50/15/35%). Levels pct50/20/5/1/0.5/0.1 are nested and share all negatives; only pct50 gets embedded, and the lower levels are sliced from it by `src_row`.
+    - **Banking77:** 13K customer questions; re-split 60/15/25% stratified on the intent, with one 0/1 column per intent. Four proposed predicates of about 1.5% each.
+  - `embed.py` reads `text_col`/`report_labels` from `split_stats.json` (Jigsaw unchanged); `embed.sbatch` takes `DATASETS`.
+  - New: `scripts/derive_prevalence_levels.py` (dry run on fake embeddings: slices exact, seconds prorated) and `tests/test_datasets.py` (21 split tests; embedding tests skip until embedded). 81 passed, 2 skipped.
+  - Git: origin switched to SSH; push works from the container (§3).
+  - Note: this interactive session had `/scratch/$USER/neuro3.ext3` mounted read-write (a write test succeeded and left an empty `/ext3/.rwtest` that could not be removed from here). If the embedding job fails to mount the overlay, that is why.
+  - Running: nothing yet; the human submits `command.md` §9 from a login node.
+  - Next: embed, derive levels, run the tests, then the reduced-method runner (task 7). Open decisions for the humans: docs/13 §5.
+- **2026-11-29 (Torch, status review):**
+  - Embedding job 23766676 (Banking77 + Amazon pct50; mpnet, bge, MiniLM) failed at startup on all three tasks, Nov 19–20: `can't open /scratch/tjv235/neuro3.ext3 for reading, currently in use for writing by another process`. The interactive session had the overlay read-write, as the Nov 19 note warned. Nothing has run since.
+  - This session also had `/ext3` writable; a probe left an empty `/ext3/.probe` next to `/ext3/.rwtest`. Remove both from a session with the overlay mounted read-write.
+  - Tests: 81 passed, 2 skipped (the embedding tests for the new datasets).
+  - README §7 rewritten as the single status page: handout checklist, done, results so far (with warm-minus-cold F1 from `results/bandit_pairs_bge-base-en-v1.5.csv`), to-do list in priority order, open decisions. Samplers, datasets, layout and test sections brought up to date.
+  - New detail from re-checking the CSVs: on identity_hate the warm start's gain fades by 500–1,000 labels (cold LTS-lite on bge 0.444 vs warm 0.415 at 1,000, a tie). On threat it wins at every budget.
+  - Running: nothing. Next: re-run the embedding (task 7), commit the Nov 19 work, then the reduced-method runner.
+- **2026-12-02 (Torch, final week plan):**
+  - No change since Nov 29: the embedding for the new datasets has not been re-run, and the Nov 19 work is still uncommitted.
+  - Decisions with the human:
+    - B is the main direction and E gets one finding (the break-even share of positives from the Amazon levels).
+    - RQ3 is reframed as "combine, don't choose", using existing CSVs only. The paired CIs are tabulated in `docs/14_final_week_plan.md` §2.
+    - Cut: the bandit follow-ups (an F1-aligned reward, a bandit over strategies), search around found positives, and the LLM work.
+  - The plan, tasks R1–R9, C1–C5 and P1–P8, the commands (bge first via `--array=1`, then `--array=0,2`) and the CPU MiniLM fallback are all in docs/14. Experiments freeze Dec 7; the paper and talk are due Dec 10.
+  - Correction to docs/11: with the MiniLM proxy, the bandit does beat a single encoder in two small-budget cells (threat, B=100, vs LTS-lite on bge; identity_hate, B=250, vs LTS-lite on MiniLM). docs/14 §2 reports both.
+  - Running: nothing. Next: the human frees the overlay and submits R1 from a login node.

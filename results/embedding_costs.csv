@@ -1,0 +1,10 @@
+dataset,model,device,batch_size,dim,split,rows,seconds,ms_per_1k_rows,derived
+jigsaw,sentence-transformers/all-MiniLM-L6-v2,NVIDIA A100-SXM4-80GB,128,384,pool,143354,47.2,329.3,False
+jigsaw,sentence-transformers/all-MiniLM-L6-v2,NVIDIA A100-SXM4-80GB,128,384,val,15929,5.4,339.0,False
+jigsaw,sentence-transformers/all-MiniLM-L6-v2,NVIDIA A100-SXM4-80GB,128,384,test,63939,24.6,384.7,False
+jigsaw,sentence-transformers/all-mpnet-base-v2,NVIDIA A100-SXM4-80GB,128,768,pool,143354,224.5,1566.1,False
+jigsaw,sentence-transformers/all-mpnet-base-v2,NVIDIA A100-SXM4-80GB,128,768,val,15929,25.6,1607.1,False
+jigsaw,sentence-transformers/all-mpnet-base-v2,NVIDIA A100-SXM4-80GB,128,768,test,63939,130.6,2042.6,False
+jigsaw,BAAI/bge-base-en-v1.5,NVIDIA A100-SXM4-80GB,128,768,pool,143354,219.8,1533.3,False
+jigsaw,BAAI/bge-base-en-v1.5,NVIDIA A100-SXM4-80GB,128,768,val,15929,25.2,1582.0,False
+jigsaw,BAAI/bge-base-en-v1.5,NVIDIA A100-SXM4-80GB,128,768,test,63939,131.3,2053.5,False
