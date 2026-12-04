@@ -464,6 +464,7 @@ To add a **new embedding**: run `scripts/embed.py` with any sentence-transformer
 | [docs/12_varied_warm_start.md](docs/12_varied_warm_start.md) | Five example sentences vs one in the warm start; predicate-dependent effect; related work |
 | [docs/13_handout_gaps_and_new_datasets.md](docs/13_handout_gaps_and_new_datasets.md) | Check against the course handout; Amazon Polarity and Banking77 splits |
 | [docs/14_final_week_plan.md](docs/14_final_week_plan.md) | **Current:** final week plan (Dec 2–10), decisions, RQ3 as combine-not-choose with CIs, commands and fallbacks |
+| [docs/15_cost_model.md](docs/15_cost_model.md) | Cost model (Direction E): the cost equation, every term and its source, price assumptions, simplifications |
 | [TEAMMATES.md](TEAMMATES.md) | **Start here if you are joining this week:** who does what, the example sentences brief, the cost model brief |
 | [HPC.md](HPC.md) | Handoff for continuing on the NYU Torch cluster: rules, task queue, status log |
 | [docs/papers/00_index.md](docs/papers/00_index.md) | Notes on the 5 cited papers + synthesis |
