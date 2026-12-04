@@ -1,0 +1,21 @@
+method,label,target_share,ceiling_f1,target_f1,labels_to_target,note,labels_usd_central
+Random,identity_hate,0.8,0.516,0.413,,>max,
+Random,identity_hate,0.9,0.516,0.464,,>max,
+Random,threat,0.8,0.475,0.38,,>max,
+Random,threat,0.9,0.475,0.428,,>max,
+Query search (bge),identity_hate,0.8,0.516,0.413,996.0,interpolated,19.93
+Query search (bge),identity_hate,0.9,0.516,0.464,,>max,
+Query search (bge),threat,0.8,0.475,0.38,,>max,
+Query search (bge),threat,0.9,0.475,0.428,,>max,
+Warm start + LTS-lite (bge),identity_hate,0.8,0.516,0.413,977.0,interpolated,19.53
+Warm start + LTS-lite (bge),identity_hate,0.9,0.516,0.464,,>max,
+Warm start + LTS-lite (bge),threat,0.8,0.475,0.38,100.0,<=min,2.0
+Warm start + LTS-lite (bge),threat,0.9,0.475,0.428,497.0,interpolated,9.93
+Two-level bandit + warm start,identity_hate,0.8,0.516,0.413,839.0,interpolated,16.77
+Two-level bandit + warm start,identity_hate,0.9,0.516,0.464,,>max,
+Two-level bandit + warm start,threat,0.8,0.475,0.38,100.0,<=min,2.0
+Two-level bandit + warm start,threat,0.9,0.475,0.428,506.0,interpolated,10.12
+"Pooled warm start (5 sentences, 3 encoders) + LTS-lite (MiniLM)",identity_hate,0.8,0.516,0.413,634.0,interpolated,12.68
+"Pooled warm start (5 sentences, 3 encoders) + LTS-lite (MiniLM)",identity_hate,0.9,0.516,0.464,,>max,
+"Pooled warm start (5 sentences, 3 encoders) + LTS-lite (MiniLM)",threat,0.8,0.475,0.38,100.0,<=min,2.0
+"Pooled warm start (5 sentences, 3 encoders) + LTS-lite (MiniLM)",threat,0.9,0.475,0.428,,>max,
