@@ -310,3 +310,8 @@ Append a dated entry at the end of every working session: what you did, what's r
   - The plan, tasks R1–R9, C1–C5 and P1–P8, the commands (bge first via `--array=1`, then `--array=0,2`) and the CPU MiniLM fallback are all in docs/14. Experiments freeze Dec 7; the paper and talk are due Dec 10.
   - Correction to docs/11: with the MiniLM proxy, the bandit does beat a single encoder in two small-budget cells (threat, B=100, vs LTS-lite on bge; identity_hate, B=250, vs LTS-lite on MiniLM). docs/14 §2 reports both.
   - Running: nothing. Next: the human frees the overlay and submits R1 from a login node.
+- **2026-12-07 (laptop, Prashanth):**
+  - R3 done: `docs/example_sentences.md`, five sentences for each of the five new predicates (Amazon negative review, four Banking77 intents), written without reading the datasets, each intent's close siblings noted.
+  - P1–P3 done, P5 assembled: `paper/draft.md` (abstract, intro, related work, setup, method, Jigsaw results for RQ1–RQ3, limitations, conclusion, references, figure plan). Slots marked `[TODO …]` for Thiago (§6, new datasets) and Deep (§7, a starting version from docs/15 §6 is in place; C4 still to add).
+  - C5, Jigsaw part: `scripts/plot_paper_figures.py` → `results/figures/paper_f1_vs_budget.png` and `paper_choose_vs_combine.png`, from committed CSVs only.
+  - Open: paper format, page limit and talk length are still unconfirmed; Attenberg & Provost (KDD 2010) still unread before citing.
