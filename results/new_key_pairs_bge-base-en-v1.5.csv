@@ -1,0 +1,281 @@
+dataset,label,budget,question,a,b,f1_diff,f1_diff_lo,f1_diff_hi,significant
+amazon_polarity_pct0.1,negative,100,warm start + LTS vs random,lts/1s-1enc,random/-,0.3746,0.2762,0.4641,True
+amazon_polarity_pct0.1,negative,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.3538,0.2325,0.461,True
+amazon_polarity_pct0.1,negative,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.3976,0.2885,0.493,True
+amazon_polarity_pct0.1,negative,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.3092,0.1969,0.4295,True
+amazon_polarity_pct0.5,negative,100,warm start + LTS vs random,lts/1s-1enc,random/-,0.3813,0.2375,0.5021,True
+amazon_polarity_pct0.5,negative,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.371,0.2405,0.5033,True
+amazon_polarity_pct0.5,negative,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.2215,0.1212,0.3503,True
+amazon_polarity_pct0.5,negative,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.1692,0.1064,0.2401,True
+amazon_polarity_pct1,negative,100,warm start + LTS vs random,lts/1s-1enc,random/-,0.1921,0.0588,0.3475,True
+amazon_polarity_pct1,negative,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.1045,0.0524,0.1608,True
+amazon_polarity_pct1,negative,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.1336,0.0412,0.2798,True
+amazon_polarity_pct1,negative,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.0381,0.0174,0.0587,True
+amazon_polarity_pct20,negative,100,warm start + LTS vs random,lts/1s-1enc,random/-,-0.1295,-0.1908,-0.0769,True
+amazon_polarity_pct20,negative,250,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0199,-0.0356,-0.0081,True
+amazon_polarity_pct20,negative,500,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0077,-0.0123,-0.0038,True
+amazon_polarity_pct20,negative,1000,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0027,-0.0052,-0.0006,True
+amazon_polarity_pct50,negative,100,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0752,-0.1137,-0.0389,True
+amazon_polarity_pct50,negative,250,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0251,-0.0401,-0.0131,True
+amazon_polarity_pct50,negative,500,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0075,-0.0098,-0.0052,True
+amazon_polarity_pct50,negative,1000,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0042,-0.0053,-0.0031,True
+amazon_polarity_pct5,negative,100,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0964,-0.2128,-0.0048,True
+amazon_polarity_pct5,negative,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.0024,-0.0102,0.0147,False
+amazon_polarity_pct5,negative,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.0115,0.0027,0.02,True
+amazon_polarity_pct5,negative,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.0084,0.0039,0.0133,True
+banking77,card_arrival,100,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0253,-0.19,0.1355,False
+banking77,card_arrival,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.0613,-0.0128,0.1327,False
+banking77,card_arrival,500,warm start + LTS vs random,lts/1s-1enc,random/-,-0.0033,-0.06,0.0554,False
+banking77,card_arrival,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.0528,0.0172,0.0962,True
+banking77,pending_card_payment,100,warm start + LTS vs random,lts/1s-1enc,random/-,0.3042,0.0496,0.5502,True
+banking77,pending_card_payment,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.0604,-0.0096,0.1355,False
+banking77,pending_card_payment,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.1101,-0.0141,0.2867,False
+banking77,pending_card_payment,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.0329,-0.0092,0.0822,False
+banking77,transfer_not_received_by_recipient,100,warm start + LTS vs random,lts/1s-1enc,random/-,0.2917,0.1487,0.4359,True
+banking77,transfer_not_received_by_recipient,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.203,0.0693,0.3342,True
+banking77,transfer_not_received_by_recipient,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.1404,0.0532,0.234,True
+banking77,transfer_not_received_by_recipient,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.0531,-0.0087,0.1159,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,warm start + LTS vs random,lts/1s-1enc,random/-,0.05,-0.0988,0.2016,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,warm start + LTS vs random,lts/1s-1enc,random/-,0.0027,-0.0715,0.0838,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,warm start + LTS vs random,lts/1s-1enc,random/-,0.0234,-0.0516,0.1083,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,warm start + LTS vs random,lts/1s-1enc,random/-,0.0051,-0.0522,0.0652,False
+amazon_polarity_pct0.1,negative,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.3887,0.2922,0.4782,True
+amazon_polarity_pct0.1,negative,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.3668,0.247,0.4762,True
+amazon_polarity_pct0.1,negative,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.4157,0.3066,0.5179,True
+amazon_polarity_pct0.1,negative,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.3258,0.2196,0.4453,True
+amazon_polarity_pct0.5,negative,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.4634,0.3418,0.5698,True
+amazon_polarity_pct0.5,negative,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.3603,0.2261,0.5026,True
+amazon_polarity_pct0.5,negative,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.2093,0.1098,0.3364,True
+amazon_polarity_pct0.5,negative,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.1717,0.1102,0.2409,True
+amazon_polarity_pct1,negative,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.2266,0.0949,0.3722,True
+amazon_polarity_pct1,negative,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.1253,0.072,0.1798,True
+amazon_polarity_pct1,negative,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.1364,0.0432,0.2836,True
+amazon_polarity_pct1,negative,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0409,0.0207,0.0626,True
+amazon_polarity_pct20,negative,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0703,-0.1159,-0.0318,True
+amazon_polarity_pct20,negative,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0175,-0.0296,-0.008,True
+amazon_polarity_pct20,negative,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0045,-0.0077,-0.002,True
+amazon_polarity_pct20,negative,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0011,-0.0027,0.0003,False
+amazon_polarity_pct50,negative,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.3185,-0.5931,-0.0543,True
+amazon_polarity_pct50,negative,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0201,-0.0291,-0.0118,True
+amazon_polarity_pct50,negative,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0118,-0.019,-0.0055,True
+amazon_polarity_pct50,negative,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0028,-0.0042,-0.0016,True
+amazon_polarity_pct5,negative,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,-0.0091,-0.0372,0.0241,False
+amazon_polarity_pct5,negative,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0043,-0.0072,0.0165,False
+amazon_polarity_pct5,negative,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0115,0.002,0.0207,True
+amazon_polarity_pct5,negative,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0088,0.0036,0.0134,True
+banking77,card_arrival,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.085,-0.0748,0.2379,False
+banking77,card_arrival,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0935,0.0419,0.1536,True
+banking77,card_arrival,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0187,-0.0175,0.0565,False
+banking77,card_arrival,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0471,0.0117,0.0892,True
+banking77,pending_card_payment,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.338,0.0941,0.5886,True
+banking77,pending_card_payment,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0536,-0.0083,0.1224,False
+banking77,pending_card_payment,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.085,-0.05,0.2628,False
+banking77,pending_card_payment,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0442,0.0073,0.0945,True
+banking77,transfer_not_received_by_recipient,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.3196,0.1714,0.4777,True
+banking77,transfer_not_received_by_recipient,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.2337,0.0993,0.3507,True
+banking77,transfer_not_received_by_recipient,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.1737,0.0914,0.2581,True
+banking77,transfer_not_received_by_recipient,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0926,0.0217,0.1647,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.1656,0.0371,0.306,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0363,-0.0351,0.1209,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0405,-0.03,0.1164,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,varied warm start + LTS vs random,lts/5s-1enc,random/-,0.0003,-0.0619,0.0651,False
+amazon_polarity_pct0.1,negative,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.374,0.2755,0.4641,True
+amazon_polarity_pct0.1,negative,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.4107,0.3015,0.5039,True
+amazon_polarity_pct0.1,negative,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.3466,0.2093,0.4641,True
+amazon_polarity_pct0.1,negative,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2887,0.1666,0.4193,True
+amazon_polarity_pct0.5,negative,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.4439,0.3399,0.5352,True
+amazon_polarity_pct0.5,negative,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.3946,0.2287,0.5655,True
+amazon_polarity_pct0.5,negative,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2084,0.0583,0.3788,True
+amazon_polarity_pct0.5,negative,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0905,0.0074,0.2035,True
+amazon_polarity_pct1,negative,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.4192,0.2576,0.558,True
+amazon_polarity_pct1,negative,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2752,0.1279,0.4399,True
+amazon_polarity_pct1,negative,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0958,0.0163,0.2353,True
+amazon_polarity_pct1,negative,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0152,0.0006,0.0312,True
+amazon_polarity_pct20,negative,100,warm vs cold LTS,lts/1s-1enc,lts/cold,-0.0855,-0.1503,-0.0271,True
+amazon_polarity_pct20,negative,250,warm vs cold LTS,lts/1s-1enc,lts/cold,-0.0066,-0.023,0.0062,False
+amazon_polarity_pct20,negative,500,warm vs cold LTS,lts/1s-1enc,lts/cold,-0.0005,-0.0057,0.0046,False
+amazon_polarity_pct20,negative,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0033,0.0006,0.0061,True
+amazon_polarity_pct50,negative,100,warm vs cold LTS,lts/1s-1enc,lts/cold,-0.0495,-0.0894,-0.0106,True
+amazon_polarity_pct50,negative,250,warm vs cold LTS,lts/1s-1enc,lts/cold,-0.0087,-0.0253,0.0058,False
+amazon_polarity_pct50,negative,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0002,-0.0027,0.0029,False
+amazon_polarity_pct50,negative,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,-0.0003,-0.0016,0.001,False
+amazon_polarity_pct5,negative,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2341,0.0164,0.4448,True
+amazon_polarity_pct5,negative,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.19,0.0591,0.3545,True
+amazon_polarity_pct5,negative,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0337,0.0169,0.0539,True
+amazon_polarity_pct5,negative,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0172,0.0082,0.0279,True
+banking77,card_arrival,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.4066,0.1905,0.5976,True
+banking77,card_arrival,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.5902,0.3787,0.7726,True
+banking77,card_arrival,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.5101,0.2805,0.7246,True
+banking77,card_arrival,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2151,0.0902,0.3778,True
+banking77,pending_card_payment,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.574,0.3492,0.7563,True
+banking77,pending_card_payment,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.551,0.3426,0.764,True
+banking77,pending_card_payment,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2813,0.0973,0.5219,True
+banking77,pending_card_payment,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0426,-0.005,0.0988,False
+banking77,transfer_not_received_by_recipient,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.4089,0.2202,0.5786,True
+banking77,transfer_not_received_by_recipient,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.3554,0.1603,0.5322,True
+banking77,transfer_not_received_by_recipient,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2454,0.1019,0.4058,True
+banking77,transfer_not_received_by_recipient,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.0841,-0.0133,0.1937,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,warm vs cold LTS,lts/1s-1enc,lts/cold,0.4875,0.2808,0.6578,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,warm vs cold LTS,lts/1s-1enc,lts/cold,0.3889,0.2351,0.559,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,warm vs cold LTS,lts/1s-1enc,lts/cold,0.2184,0.0896,0.3606,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,warm vs cold LTS,lts/1s-1enc,lts/cold,0.1147,-0.001,0.2657,False
+amazon_polarity_pct0.1,negative,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0141,-0.04,0.0719,False
+amazon_polarity_pct0.1,negative,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0131,-0.0326,0.0635,False
+amazon_polarity_pct0.1,negative,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0182,-0.0209,0.0614,False
+amazon_polarity_pct0.1,negative,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0167,-0.0179,0.0526,False
+amazon_polarity_pct0.5,negative,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0821,0.017,0.1587,True
+amazon_polarity_pct0.5,negative,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0108,-0.0411,0.0214,False
+amazon_polarity_pct0.5,negative,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0122,-0.0366,0.0126,False
+amazon_polarity_pct0.5,negative,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0025,-0.0205,0.024,False
+amazon_polarity_pct1,negative,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0346,0.0081,0.0613,True
+amazon_polarity_pct1,negative,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0208,0.0045,0.0373,True
+amazon_polarity_pct1,negative,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0028,-0.01,0.0145,False
+amazon_polarity_pct1,negative,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0029,-0.0081,0.0131,False
+amazon_polarity_pct20,negative,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0592,-0.017,0.1351,False
+amazon_polarity_pct20,negative,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0024,-0.0146,0.0188,False
+amazon_polarity_pct20,negative,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0032,-0.0011,0.008,False
+amazon_polarity_pct20,negative,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0016,-0.0004,0.0039,False
+amazon_polarity_pct50,negative,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.2434,-0.5177,0.0076,False
+amazon_polarity_pct50,negative,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0051,-0.0099,0.0214,False
+amazon_polarity_pct50,negative,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0043,-0.0123,0.0023,False
+amazon_polarity_pct50,negative,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0014,-0.0003,0.003,False
+amazon_polarity_pct5,negative,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0872,0.001,0.2074,True
+amazon_polarity_pct5,negative,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0019,-0.01,0.014,False
+amazon_polarity_pct5,negative,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0001,-0.0075,0.0063,False
+amazon_polarity_pct5,negative,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0004,-0.004,0.0046,False
+banking77,card_arrival,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.1103,-0.039,0.2568,False
+banking77,card_arrival,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0322,-0.0366,0.1067,False
+banking77,card_arrival,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.022,-0.0315,0.0764,False
+banking77,card_arrival,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0056,-0.0408,0.028,False
+banking77,pending_card_payment,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0337,-0.1154,0.183,False
+banking77,pending_card_payment,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0067,-0.0714,0.0572,False
+banking77,pending_card_payment,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0251,-0.0995,0.039,False
+banking77,pending_card_payment,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0113,-0.0154,0.0415,False
+banking77,transfer_not_received_by_recipient,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0279,-0.0733,0.1385,False
+banking77,transfer_not_received_by_recipient,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0307,-0.0442,0.1218,False
+banking77,transfer_not_received_by_recipient,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0333,-0.0359,0.1101,False
+banking77,transfer_not_received_by_recipient,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0395,-0.0258,0.1145,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.1156,0.0136,0.2389,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0336,-0.0301,0.1035,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,0.0171,-0.0441,0.0781,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,5 sentences vs 1,lts/5s-1enc,lts/1s-1enc,-0.0049,-0.0606,0.0507,False
+amazon_polarity_pct0.1,negative,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0294,-0.0608,-0.0034,True
+amazon_polarity_pct0.1,negative,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0117,-0.0145,0.0425,False
+amazon_polarity_pct0.1,negative,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0295,-0.0032,0.0689,False
+amazon_polarity_pct0.1,negative,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0369,-0.006,0.0882,False
+amazon_polarity_pct0.5,negative,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0525,-0.1172,0.005,False
+amazon_polarity_pct0.5,negative,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0087,-0.0276,0.0106,False
+amazon_polarity_pct0.5,negative,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.009,-0.0243,0.0061,False
+amazon_polarity_pct0.5,negative,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0015,-0.0228,0.0204,False
+amazon_polarity_pct1,negative,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0281,-0.0482,-0.0109,True
+amazon_polarity_pct1,negative,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0081,-0.0199,0.0033,False
+amazon_polarity_pct1,negative,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0104,-0.0006,0.0221,False
+amazon_polarity_pct1,negative,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0017,-0.0107,0.0131,False
+amazon_polarity_pct20,negative,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.1087,-0.171,-0.0521,True
+amazon_polarity_pct20,negative,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0195,-0.0342,-0.0078,True
+amazon_polarity_pct20,negative,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0088,-0.0133,-0.005,True
+amazon_polarity_pct20,negative,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0037,-0.006,-0.0019,True
+amazon_polarity_pct50,negative,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0579,-0.0971,-0.0186,True
+amazon_polarity_pct50,negative,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0237,-0.0389,-0.0113,True
+amazon_polarity_pct50,negative,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0073,-0.0097,-0.0048,True
+amazon_polarity_pct50,negative,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0047,-0.0058,-0.0036,True
+amazon_polarity_pct5,negative,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.1285,-0.2472,-0.0419,True
+amazon_polarity_pct5,negative,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0105,-0.0205,-0.0024,True
+amazon_polarity_pct5,negative,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0042,-0.009,-0.0,True
+amazon_polarity_pct5,negative,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0038,-0.0007,0.0079,False
+banking77,card_arrival,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0723,-0.1623,0.0085,False
+banking77,card_arrival,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.006,-0.0347,0.0518,False
+banking77,card_arrival,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0207,-0.0709,0.0203,False
+banking77,card_arrival,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0181,-0.0156,0.0554,False
+banking77,pending_card_payment,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.177,-0.3021,-0.0636,True
+banking77,pending_card_payment,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0047,-0.0545,0.0634,False
+banking77,pending_card_payment,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.017,-0.04,0.0745,False
+banking77,pending_card_payment,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0123,-0.0525,0.0204,False
+banking77,transfer_not_received_by_recipient,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.131,-0.2184,-0.063,True
+banking77,transfer_not_received_by_recipient,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0274,-0.0896,0.0247,False
+banking77,transfer_not_received_by_recipient,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0006,-0.0586,0.0624,False
+banking77,transfer_not_received_by_recipient,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0078,-0.0475,0.0696,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,-0.0687,-0.1933,0.0337,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.002,-0.0591,0.0702,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0259,-0.0359,0.0875,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,LTS vs random after the warm start,lts/1s-1enc,warm_random/1s-1enc,0.0143,-0.0358,0.0674,False
+amazon_polarity_pct0.1,negative,100,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0287,-0.0959,0.0392,False
+amazon_polarity_pct0.1,negative,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.0466,-0.0124,0.1032,False
+amazon_polarity_pct0.1,negative,500,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0018,-0.0652,0.0672,False
+amazon_polarity_pct0.1,negative,1000,LTS vs pure query search,lts/5s-1enc,query/5s,0.0225,-0.0466,0.0908,False
+amazon_polarity_pct0.5,negative,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.042,0.0082,0.0798,True
+amazon_polarity_pct0.5,negative,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.0061,-0.0288,0.0374,False
+amazon_polarity_pct0.5,negative,500,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0473,-0.0761,-0.0166,True
+amazon_polarity_pct0.5,negative,1000,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0346,-0.0587,-0.0117,True
+amazon_polarity_pct1,negative,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.059,0.034,0.0839,True
+amazon_polarity_pct1,negative,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.0416,0.0222,0.0609,True
+amazon_polarity_pct1,negative,500,LTS vs pure query search,lts/5s-1enc,query/5s,0.0175,-0.0027,0.037,False
+amazon_polarity_pct1,negative,1000,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0088,-0.0255,0.0072,False
+amazon_polarity_pct20,negative,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.8296,0.7774,0.8671,True
+amazon_polarity_pct20,negative,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.4239,0.4115,0.4357,True
+amazon_polarity_pct20,negative,500,LTS vs pure query search,lts/5s-1enc,query/5s,0.3354,0.329,0.3426,True
+amazon_polarity_pct20,negative,1000,LTS vs pure query search,lts/5s-1enc,query/5s,0.216,0.2106,0.2213,True
+amazon_polarity_pct50,negative,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.6334,0.3501,0.8332,True
+amazon_polarity_pct50,negative,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.933,0.9235,0.9416,True
+amazon_polarity_pct50,negative,500,LTS vs pure query search,lts/5s-1enc,query/5s,0.2752,0.2679,0.2824,True
+amazon_polarity_pct50,negative,1000,LTS vs pure query search,lts/5s-1enc,query/5s,0.2851,0.2825,0.2876,True
+amazon_polarity_pct5,negative,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.2624,0.2421,0.283,True
+amazon_polarity_pct5,negative,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.1328,0.1193,0.1468,True
+amazon_polarity_pct5,negative,500,LTS vs pure query search,lts/5s-1enc,query/5s,0.0907,0.0794,0.1014,True
+amazon_polarity_pct5,negative,1000,LTS vs pure query search,lts/5s-1enc,query/5s,0.0487,0.0404,0.0566,True
+banking77,card_arrival,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.4767,0.3236,0.6394,True
+banking77,card_arrival,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.3151,0.2249,0.4176,True
+banking77,card_arrival,500,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0705,-0.1341,-0.0063,True
+banking77,card_arrival,1000,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0336,-0.0766,0.0106,False
+banking77,pending_card_payment,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.1631,0.0003,0.3189,True
+banking77,pending_card_payment,250,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0121,-0.076,0.049,False
+banking77,pending_card_payment,500,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0534,-0.1296,0.009,False
+banking77,pending_card_payment,1000,LTS vs pure query search,lts/5s-1enc,query/5s,0.0193,-0.0173,0.0634,False
+banking77,transfer_not_received_by_recipient,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.1277,0.0478,0.2108,True
+banking77,transfer_not_received_by_recipient,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.3207,0.1979,0.4503,True
+banking77,transfer_not_received_by_recipient,500,LTS vs pure query search,lts/5s-1enc,query/5s,0.1033,-0.007,0.2054,False
+banking77,transfer_not_received_by_recipient,1000,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0472,-0.122,0.0195,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,LTS vs pure query search,lts/5s-1enc,query/5s,0.1301,0.0391,0.2261,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,LTS vs pure query search,lts/5s-1enc,query/5s,0.0864,-0.0069,0.1769,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,LTS vs pure query search,lts/5s-1enc,query/5s,-0.0656,-0.1374,-0.0012,True
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,LTS vs pure query search,lts/5s-1enc,query/5s,-0.061,-0.1416,0.0211,False
+amazon_polarity_pct0.1,negative,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0357,-0.012,0.0883,False
+amazon_polarity_pct0.1,negative,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0198,-0.0219,0.0589,False
+amazon_polarity_pct0.1,negative,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0119,-0.0539,0.0269,False
+amazon_polarity_pct0.1,negative,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0197,-0.0654,0.0155,False
+amazon_polarity_pct0.5,negative,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0203,-0.0043,0.0494,False
+amazon_polarity_pct0.5,negative,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0047,-0.0175,0.0273,False
+amazon_polarity_pct0.5,negative,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0023,-0.0123,0.018,False
+amazon_polarity_pct0.5,negative,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0008,-0.0215,0.0211,False
+amazon_polarity_pct1,negative,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0057,-0.0155,0.0253,False
+amazon_polarity_pct1,negative,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0085,-0.0192,0.0015,False
+amazon_polarity_pct1,negative,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0081,-0.0182,0.0021,False
+amazon_polarity_pct1,negative,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0036,-0.0113,0.0044,False
+amazon_polarity_pct20,negative,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0581,0.0206,0.1112,True
+amazon_polarity_pct20,negative,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0117,0.0024,0.0241,True
+amazon_polarity_pct20,negative,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0023,-0.0009,0.0056,False
+amazon_polarity_pct20,negative,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0003,-0.0017,0.0011,False
+amazon_polarity_pct50,negative,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.2551,0.0428,0.5452,True
+amazon_polarity_pct50,negative,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0102,0.0002,0.0205,True
+amazon_polarity_pct50,negative,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0075,0.0007,0.0151,True
+amazon_polarity_pct50,negative,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0003,-0.001,0.0018,False
+amazon_polarity_pct5,negative,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.033,0.0173,0.0505,True
+amazon_polarity_pct5,negative,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0071,-0.0017,0.0172,False
+amazon_polarity_pct5,negative,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.003,-0.0038,0.0107,False
+amazon_polarity_pct5,negative,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0035,-0.0092,0.0017,False
+banking77,card_arrival,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0711,-0.036,0.1891,False
+banking77,card_arrival,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0134,-0.0244,0.0511,False
+banking77,card_arrival,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0077,-0.0342,0.0163,False
+banking77,card_arrival,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.006,-0.0381,0.0226,False
+banking77,pending_card_payment,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0285,-0.1671,0.1041,False
+banking77,pending_card_payment,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0572,-0.1298,0.009,False
+banking77,pending_card_payment,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.001,-0.0728,0.0777,False
+banking77,pending_card_payment,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0248,-0.0663,0.004,False
+banking77,transfer_not_received_by_recipient,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0806,-0.0063,0.1709,False
+banking77,transfer_not_received_by_recipient,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,-0.0359,-0.1224,0.0405,False
+banking77,transfer_not_received_by_recipient,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0045,-0.0582,0.0697,False
+banking77,transfer_not_received_by_recipient,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0162,-0.0435,0.0762,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,100,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0229,-0.0171,0.0678,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,250,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0049,-0.0412,0.056,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,500,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0209,-0.0227,0.0647,False
+banking77,wrong_exchange_rate_for_cash_withdrawal,1000,combine 3 encoders vs bge only,lts/5s-3enc,lts/5s-1enc,0.0142,-0.0493,0.0742,False
