@@ -1,4 +1,4 @@
-"""Paper figures for Jigsaw (task C5): test F1 vs budget, and choose vs combine.
+"""Paper figures for Jigsaw: test F1 vs budget, and choose vs combine.
 
 Reads only committed result CSVs (bge proxy), so it runs anywhere without data/.
 
@@ -17,10 +17,10 @@ PROXY = "bge-base-en-v1.5"
 RESULTS = Path("results")
 OUT = RESULTS / "figures"
 BUDGETS = [100, 250, 500, 1000]
-CEILING = {"threat": 0.48, "identity_hate": 0.52}   # docs/10 §1, bge proxy on all 143K pool labels
+CEILING = {"threat": 0.48, "identity_hate": 0.52}   # encoder_diagnostics.csv: bge proxy on all 143K pool labels
 TITLES = {"threat": "threat (0.30% of pool)", "identity_hate": "identity_hate (0.88% of pool)"}
 
-# Same reference palette as plot_baselines.py (light mode).
+# Reference palette (light mode), shared with make_figures.py.
 SURFACE, INK, INK_2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 METHODS = [  # (sampler, variant, label, color, marker, linestyle)
     ("random", "-", "Random", "#2a78d6", "o", "-"),

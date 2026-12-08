@@ -1,4 +1,4 @@
-"""Varied warm start: several example sentences per predicate vs one, across one or three encoders (docs/11 §3.1).
+"""Varied warm start: several example sentences per predicate vs one, across one or three encoders.
 
 Every warm start labels the same number of rows (75) before the follower takes over. Warm sources:
 - 1s-1enc: the original sentence, the follower's encoder only (75 rows; = lts_lite/<encoder>+warm in run_bandit.py)
@@ -67,7 +67,7 @@ splits = {slug: {s: load_split(data_dir, s, slug) for s in ("pool", "val", "test
 pool = splits[slugs[0]]["pool"]   # labels and row order are the same for every encoder
 emb = {slug: splits[slug]["pool"].emb for slug in slugs}
 clusters = {slug: load_clusters(data_dir, slug, K) for slug in slugs}
-qemb = {}   # (label, encoder) -> one normalized embedding per sentence; no bge instruction (docs/10)
+qemb = {}   # (label, encoder) -> one normalized embedding per sentence; no bge instruction prefix
 for slug, name in MODELS.items():
     encoder = SentenceTransformer(name, device="cpu")
     for label in PREDICATES:

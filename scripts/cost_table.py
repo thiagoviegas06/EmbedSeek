@@ -1,4 +1,4 @@
-"""Jigsaw cost table for the cost model (task C3; definition in docs/15_cost_model.md).
+"""Jigsaw cost table for the cost model (definition in src/embedseek/cost.py).
 
 For each method x predicate x budget: mean F1 over the seeds, how often no proxy could be trained,
 and the expected $ cost of one filter query over the Jigsaw pool, with embeddings cached and

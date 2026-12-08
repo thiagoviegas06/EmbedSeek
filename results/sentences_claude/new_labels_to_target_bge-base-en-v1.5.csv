@@ -1,0 +1,221 @@
+dataset,label,pool_share,method,target_share,ceiling_f1,labels_to_target,note
+amazon_polarity_pct0.1,negative,0.001,LTS cold,0.8,0.423,,>max
+amazon_polarity_pct0.1,negative,0.001,LTS cold,0.9,0.423,,>max
+amazon_polarity_pct0.1,negative,0.001,nan/nan,0.8,0.423,387.54480611173483,interpolated
+amazon_polarity_pct0.1,negative,0.001,nan/nan,0.9,0.423,,>max
+amazon_polarity_pct0.1,negative,0.001,query 1s,0.8,0.423,260.92763477416224,interpolated
+amazon_polarity_pct0.1,negative,0.001,query 1s,0.9,0.423,423.9315201554152,interpolated
+amazon_polarity_pct0.1,negative,0.001,query 5s,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,query 5s,0.9,0.423,101.05363639638342,interpolated
+amazon_polarity_pct0.1,negative,0.001,random,0.8,0.423,,>max
+amazon_polarity_pct0.1,negative,0.001,random,0.9,0.423,,>max
+amazon_polarity_pct0.1,negative,0.001,warm 1s + LTS,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 1s + LTS,0.9,0.423,109.03982394117087,interpolated
+amazon_polarity_pct0.1,negative,0.001,warm 1s + random,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 1s + random,0.9,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 1s×3enc + LTS,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 1s×3enc + LTS,0.9,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 5s + LTS,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 5s + LTS,0.9,0.423,189.88268946603336,interpolated
+amazon_polarity_pct0.1,negative,0.001,warm 5s + random,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 5s + random,0.9,0.423,146.52018517997382,interpolated
+amazon_polarity_pct0.1,negative,0.001,warm 5s×3enc + LTS,0.8,0.423,100.0,<=min
+amazon_polarity_pct0.1,negative,0.001,warm 5s×3enc + LTS,0.9,0.423,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,LTS cold,0.8,0.601,801.9593916419997,interpolated
+amazon_polarity_pct0.5,negative,0.005,LTS cold,0.9,0.601,,>max
+amazon_polarity_pct0.5,negative,0.005,nan/nan,0.8,0.601,172.23001418733492,interpolated
+amazon_polarity_pct0.5,negative,0.005,nan/nan,0.9,0.601,355.04436373245034,interpolated
+amazon_polarity_pct0.5,negative,0.005,query 1s,0.8,0.601,220.67066184162087,interpolated
+amazon_polarity_pct0.5,negative,0.005,query 1s,0.9,0.601,273.43560826868753,interpolated
+amazon_polarity_pct0.5,negative,0.005,query 5s,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,query 5s,0.9,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,random,0.8,0.601,,>max
+amazon_polarity_pct0.5,negative,0.005,random,0.9,0.601,,>max
+amazon_polarity_pct0.5,negative,0.005,warm 1s + LTS,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 1s + LTS,0.9,0.601,146.46733860738198,interpolated
+amazon_polarity_pct0.5,negative,0.005,warm 1s + random,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 1s + random,0.9,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 1s×3enc + LTS,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 1s×3enc + LTS,0.9,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 5s + LTS,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 5s + LTS,0.9,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 5s + random,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 5s + random,0.9,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 5s×3enc + LTS,0.8,0.601,100.0,<=min
+amazon_polarity_pct0.5,negative,0.005,warm 5s×3enc + LTS,0.9,0.601,100.0,<=min
+amazon_polarity_pct1,negative,0.01,LTS cold,0.8,0.669,437.4570904787665,interpolated
+amazon_polarity_pct1,negative,0.01,LTS cold,0.9,0.669,600.9562621737506,interpolated
+amazon_polarity_pct1,negative,0.01,nan/nan,0.8,0.669,108.34125805039231,interpolated
+amazon_polarity_pct1,negative,0.01,nan/nan,0.9,0.669,226.3999580874401,interpolated
+amazon_polarity_pct1,negative,0.01,query 1s,0.8,0.669,236.19255025564732,interpolated
+amazon_polarity_pct1,negative,0.01,query 1s,0.9,0.669,372.0230602528772,interpolated
+amazon_polarity_pct1,negative,0.01,query 5s,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,query 5s,0.9,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,random,0.8,0.669,227.4571847835134,interpolated
+amazon_polarity_pct1,negative,0.01,random,0.9,0.669,780.5688486763049,interpolated
+amazon_polarity_pct1,negative,0.01,warm 1s + LTS,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 1s + LTS,0.9,0.669,172.46912135715039,interpolated
+amazon_polarity_pct1,negative,0.01,warm 1s + random,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 1s + random,0.9,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 1s×3enc + LTS,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 1s×3enc + LTS,0.9,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 5s + LTS,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 5s + LTS,0.9,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 5s + random,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 5s + random,0.9,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 5s×3enc + LTS,0.8,0.669,100.0,<=min
+amazon_polarity_pct1,negative,0.01,warm 5s×3enc + LTS,0.9,0.669,100.0,<=min
+amazon_polarity_pct20,negative,0.2,LTS cold,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,LTS cold,0.9,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,nan/nan,0.8,0.914,107.39263735229858,interpolated
+amazon_polarity_pct20,negative,0.2,nan/nan,0.9,0.914,421.8804635776157,interpolated
+amazon_polarity_pct20,negative,0.2,query 1s,0.8,0.914,,>max
+amazon_polarity_pct20,negative,0.2,query 1s,0.9,0.914,,>max
+amazon_polarity_pct20,negative,0.2,query 5s,0.8,0.914,215.15407421807117,interpolated
+amazon_polarity_pct20,negative,0.2,query 5s,0.9,0.914,,>max
+amazon_polarity_pct20,negative,0.2,random,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,random,0.9,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 1s + LTS,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 1s + LTS,0.9,0.914,185.58302264988265,interpolated
+amazon_polarity_pct20,negative,0.2,warm 1s + random,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 1s + random,0.9,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 1s×3enc + LTS,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 1s×3enc + LTS,0.9,0.914,185.03314019696472,interpolated
+amazon_polarity_pct20,negative,0.2,warm 5s + LTS,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 5s + LTS,0.9,0.914,163.10285836651616,interpolated
+amazon_polarity_pct20,negative,0.2,warm 5s + random,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 5s + random,0.9,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 5s×3enc + LTS,0.8,0.914,100.0,<=min
+amazon_polarity_pct20,negative,0.2,warm 5s×3enc + LTS,0.9,0.914,100.0,<=min
+amazon_polarity_pct5,negative,0.05,LTS cold,0.8,0.823,327.4440577718335,interpolated
+amazon_polarity_pct5,negative,0.05,LTS cold,0.9,0.823,447.75614313952144,interpolated
+amazon_polarity_pct5,negative,0.05,nan/nan,0.8,0.823,132.82403055130447,interpolated
+amazon_polarity_pct5,negative,0.05,nan/nan,0.9,0.823,419.6404087779496,interpolated
+amazon_polarity_pct5,negative,0.05,query 1s,0.8,0.823,,>max
+amazon_polarity_pct5,negative,0.05,query 1s,0.9,0.823,,>max
+amazon_polarity_pct5,negative,0.05,query 5s,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,query 5s,0.9,0.823,323.53095205363957,interpolated
+amazon_polarity_pct5,negative,0.05,random,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,random,0.9,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 1s + LTS,0.8,0.823,100.04594727712343,interpolated
+amazon_polarity_pct5,negative,0.05,warm 1s + LTS,0.9,0.823,196.30799058397574,interpolated
+amazon_polarity_pct5,negative,0.05,warm 1s + random,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 1s + random,0.9,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 1s×3enc + LTS,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 1s×3enc + LTS,0.9,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 5s + LTS,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 5s + LTS,0.9,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 5s + random,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 5s + random,0.9,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 5s×3enc + LTS,0.8,0.823,100.0,<=min
+amazon_polarity_pct5,negative,0.05,warm 5s×3enc + LTS,0.9,0.823,100.0,<=min
+amazon_polarity_pct50,negative,0.5,LTS cold,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,LTS cold,0.9,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,nan/nan,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,nan/nan,0.9,0.958,,>max
+amazon_polarity_pct50,negative,0.5,query 1s,0.8,0.958,,>max
+amazon_polarity_pct50,negative,0.5,query 1s,0.9,0.958,,>max
+amazon_polarity_pct50,negative,0.5,query 5s,0.8,0.958,211.25511801300854,interpolated
+amazon_polarity_pct50,negative,0.5,query 5s,0.9,0.958,711.4554788859065,interpolated
+amazon_polarity_pct50,negative,0.5,random,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,random,0.9,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 1s + LTS,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 1s + LTS,0.9,0.958,103.36462206264687,interpolated
+amazon_polarity_pct50,negative,0.5,warm 1s + random,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 1s + random,0.9,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 1s×3enc + LTS,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 1s×3enc + LTS,0.9,0.958,142.03672685853894,interpolated
+amazon_polarity_pct50,negative,0.5,warm 5s + LTS,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 5s + LTS,0.9,0.958,184.92221323040724,interpolated
+amazon_polarity_pct50,negative,0.5,warm 5s + random,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 5s + random,0.9,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 5s×3enc + LTS,0.8,0.958,100.0,<=min
+amazon_polarity_pct50,negative,0.5,warm 5s×3enc + LTS,0.9,0.958,100.0,<=min
+banking77,card_arrival,0.0148,LTS cold,0.8,0.866,,>max
+banking77,card_arrival,0.0148,LTS cold,0.9,0.866,,>max
+banking77,card_arrival,0.0148,nan/nan,0.8,0.866,327.8846584212337,interpolated
+banking77,card_arrival,0.0148,nan/nan,0.9,0.866,855.8958911701468,interpolated
+banking77,card_arrival,0.0148,query 1s,0.8,0.866,233.32390102967577,interpolated
+banking77,card_arrival,0.0148,query 1s,0.9,0.866,267.34286664449604,interpolated
+banking77,card_arrival,0.0148,query 5s,0.8,0.866,223.67579097049418,interpolated
+banking77,card_arrival,0.0148,query 5s,0.9,0.866,330.83795929156764,interpolated
+banking77,card_arrival,0.0148,random,0.8,0.866,240.19969164819878,interpolated
+banking77,card_arrival,0.0148,random,0.9,0.866,,>max
+banking77,card_arrival,0.0148,warm 1s + LTS,0.8,0.866,216.28183524492502,interpolated
+banking77,card_arrival,0.0148,warm 1s + LTS,0.9,0.866,611.02516219633,interpolated
+banking77,card_arrival,0.0148,warm 1s + random,0.8,0.866,168.95823885340562,interpolated
+banking77,card_arrival,0.0148,warm 1s + random,0.9,0.866,490.47936316194364,interpolated
+banking77,card_arrival,0.0148,warm 1s×3enc + LTS,0.8,0.866,218.1532821000631,interpolated
+banking77,card_arrival,0.0148,warm 1s×3enc + LTS,0.9,0.866,627.8388571818124,interpolated
+banking77,card_arrival,0.0148,warm 5s + LTS,0.8,0.866,249.69320332953833,interpolated
+banking77,card_arrival,0.0148,warm 5s + LTS,0.9,0.866,791.7032146856101,interpolated
+banking77,card_arrival,0.0148,warm 5s + random,0.8,0.866,156.93676780942218,interpolated
+banking77,card_arrival,0.0148,warm 5s + random,0.9,0.866,658.2096008235601,interpolated
+banking77,card_arrival,0.0148,warm 5s×3enc + LTS,0.8,0.866,218.06317765795797,interpolated
+banking77,card_arrival,0.0148,warm 5s×3enc + LTS,0.9,0.866,726.084705588971,interpolated
+banking77,pending_card_payment,0.01506,LTS cold,0.8,0.867,720.3920665257801,interpolated
+banking77,pending_card_payment,0.01506,LTS cold,0.9,0.867,895.0065250591559,interpolated
+banking77,pending_card_payment,0.0151,nan/nan,0.8,0.867,183.21730482347093,interpolated
+banking77,pending_card_payment,0.0151,nan/nan,0.9,0.867,276.5276253201612,interpolated
+banking77,pending_card_payment,0.01506,query 1s,0.8,0.867,218.05809584898745,interpolated
+banking77,pending_card_payment,0.01506,query 1s,0.9,0.867,235.97672500687253,interpolated
+banking77,pending_card_payment,0.01506,query 5s,0.8,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,query 5s,0.9,0.867,187.3079847908745,interpolated
+banking77,pending_card_payment,0.01506,random,0.8,0.867,218.81889772687276,interpolated
+banking77,pending_card_payment,0.01506,random,0.9,0.867,249.27760883007107,interpolated
+banking77,pending_card_payment,0.01506,warm 1s + LTS,0.8,0.867,124.57909911398295,interpolated
+banking77,pending_card_payment,0.01506,warm 1s + LTS,0.9,0.867,213.66087359861615,interpolated
+banking77,pending_card_payment,0.01506,warm 1s + random,0.8,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 1s + random,0.9,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 1s×3enc + LTS,0.8,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 1s×3enc + LTS,0.9,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 5s + LTS,0.8,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 5s + LTS,0.9,0.867,171.8277164501481,interpolated
+banking77,pending_card_payment,0.01506,warm 5s + random,0.8,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 5s + random,0.9,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 5s×3enc + LTS,0.8,0.867,100.0,<=min
+banking77,pending_card_payment,0.01506,warm 5s×3enc + LTS,0.9,0.867,333.8215325937203,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,LTS cold,0.8,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.01595,LTS cold,0.9,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.016,nan/nan,0.8,0.811,561.4812298833843,interpolated
+banking77,transfer_not_received_by_recipient,0.016,nan/nan,0.9,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.01595,query 1s,0.8,0.811,374.5173745173746,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,query 1s,0.9,0.811,762.9800853485074,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,query 5s,0.8,0.811,572.956391974797,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,query 5s,0.9,0.811,852.0145912783953,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,random,0.8,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.01595,random,0.9,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.01595,warm 1s + LTS,0.8,0.811,468.74512552912324,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 1s + LTS,0.9,0.811,925.6731576330039,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 1s + random,0.8,0.811,113.81650678785186,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 1s + random,0.9,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.01595,warm 1s×3enc + LTS,0.8,0.811,350.8883477061867,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 1s×3enc + LTS,0.9,0.811,994.0143857748044,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 5s + LTS,0.8,0.811,174.61804446140005,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 5s + LTS,0.9,0.811,928.9381590416563,interpolated
+banking77,transfer_not_received_by_recipient,0.01595,warm 5s + random,0.8,0.811,100.0,<=min
+banking77,transfer_not_received_by_recipient,0.01595,warm 5s + random,0.9,0.811,,>max
+banking77,transfer_not_received_by_recipient,0.01595,warm 5s×3enc + LTS,0.8,0.811,100.0,<=min
+banking77,transfer_not_received_by_recipient,0.01595,warm 5s×3enc + LTS,0.9,0.811,699.3273243737463,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,LTS cold,0.8,0.813,,>max
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,LTS cold,0.9,0.813,,>max
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.0156,nan/nan,0.8,0.813,240.07341402057935,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.0156,nan/nan,0.9,0.813,,>max
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,query 1s,0.8,0.813,639.676113360324,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,query 1s,0.9,0.813,864.3724696356278,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,query 5s,0.8,0.813,235.08020006898934,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,query 5s,0.9,0.813,361.55149934810964,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,random,0.8,0.813,234.9917334186376,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,random,0.9,0.813,,>max
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 1s + LTS,0.8,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 1s + LTS,0.9,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 1s + random,0.8,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 1s + random,0.9,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 1s×3enc + LTS,0.8,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 1s×3enc + LTS,0.9,0.813,237.35994414910382,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 5s + LTS,0.8,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 5s + LTS,0.9,0.813,,>max
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 5s + random,0.8,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 5s + random,0.9,0.813,100.0,<=min
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 5s×3enc + LTS,0.8,0.813,141.93061321416144,interpolated
+banking77,wrong_exchange_rate_for_cash_withdrawal,0.01557,warm 5s×3enc + LTS,0.9,0.813,244.67757756559573,interpolated

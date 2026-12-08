@@ -3,14 +3,14 @@ data/
 __pycache__/
 *.pyc
 .DS_Store
-# third-party papers: link, don't redistribute (see papers/README.md)
-papers/*.pdf
-papers/*.txt
 *.egg-info/
 .pytest_cache/
+.ipynb_checkpoints/
 
-# local team notes
-FUTURE_DIRECTIONS.md
+# local notes and old result backups
+command.md
+results/prev/
 
 # Slurm job logs
 logs/
+paper/preview/

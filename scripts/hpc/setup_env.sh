@@ -15,7 +15,7 @@ export HF_HOME=${SCRATCH:-$HOME}/hf_cache   # model downloads go to scratch, not
 .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -e .
 
-if [ -f data/MANIFEST.sha256 ]; then   # only present when the project came from make_bundle.sh
+if [ -f data/MANIFEST.sha256 ]; then   # checksums of the data folder, if one was shipped with the code
   (cd data && sha256sum --check --quiet MANIFEST.sha256) && echo "data checksums OK"
 fi
 if [ -d data/jigsaw/splits ]; then

@@ -1,4 +1,4 @@
-"""Time the shared proxy's training and inference for the cost model (task C2).
+"""Time the shared proxy's training and inference for the cost model.
 
 Uses random unit vectors of the same shape as the real embeddings, so no data is needed.
 Each step mirrors src/embedseek/proxy.py exactly:

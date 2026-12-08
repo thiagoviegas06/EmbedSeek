@@ -1,4 +1,4 @@
-"""Shared downstream proxy: identical for every sampler (proposal §3.5).
+"""Shared downstream proxy: identical for every sampler.
 
 Class-weighted logistic regression on a fixed reference embedding, threshold chosen
 to maximize F1 on validation, metrics reported on the held-out human-labeled test set.

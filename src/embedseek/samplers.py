@@ -1,4 +1,4 @@
-"""Samplers: fixed-representation baselines (proposal §3.2) and the two-level bandit (docs/07).
+"""Samplers: fixed-representation baselines and the two-level bandit.
 
 Each returns pool row indices to label.
 """
@@ -105,7 +105,7 @@ def hierarchical_lts(pool_embs: list[np.ndarray], cluster_ids: list[np.ndarray],
                      warm_rows: np.ndarray | None = None,
                      flat: bool = False, encoder_reward: str = "binary",
                      trace: list | None = None) -> np.ndarray:
-    """Ours: two-level Thompson sampling, encoder -> cluster (docs/07, "Idea 1").
+    """Ours: two-level Thompson sampling, encoder -> cluster.
 
     `pool_embs[m]` and `cluster_ids[m]` are encoder m's embedding and k-means clusters of the same
     pool rows. Each round: draw from Beta(1 + wins, 1 + losses) per encoder and pick the argmax

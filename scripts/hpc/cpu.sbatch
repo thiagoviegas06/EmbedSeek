@@ -19,8 +19,9 @@ IMG=${IMG:-/share/apps/images/cuda12.1.1-cudnn8.9.0-devel-ubuntu22.04.2.sif}
 OVL=${OVL:-/scratch/$USER/neuro3.ext3}
 
 cd "$SLURM_SUBMIT_DIR"
-echo "cmd=$* host=$(hostname) cpus=$SLURM_CPUS_PER_TASK start=$(date)"
-export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
+echo "cmd=$* host=$(hostname) cpus=$SLURM_CPUS_PER_TASK threads=${THREADS:-$SLURM_CPUS_PER_TASK} start=$(date)"
+THREADS=${THREADS:-$SLURM_CPUS_PER_TASK}   # e.g. THREADS=1 sbatch ... for single-threaded BLAS
+export OMP_NUM_THREADS=$THREADS MKL_NUM_THREADS=$THREADS OPENBLAS_NUM_THREADS=$THREADS
 
 "$SING" exec --overlay "$OVL:ro" "$IMG" /bin/bash -c '
   set -euo pipefail

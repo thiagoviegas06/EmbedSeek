@@ -1,0 +1,467 @@
+%% EmbedSeek final paper (NYU Data Engineering, Fall 2026, Project 6).
+%% Merged Dec 7 from Prashanth's Markdown draft (intro, related work, setup, samplers, Jigsaw results,
+%% limitations, conclusion) and Claude's draft (new datasets, break-even, figures); cost section from
+%% the team's cost model. Compile on Overleaf (acmart is preinstalled): upload paper/ and compile main.tex.
+%% "% SRC:" comments name the source of each number. \tbd{} marks numbers still to fill in.
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{booktabs}
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+
+\begin{document}
+
+\title{Finding Needles Cheaply: Query-Seeded Sampling for Proxy Models over Rare Semantic Filters}
+
+\author{Thiago Viegas}
+\affiliation{\institution{New York University}\country{USA}}
+\author{Deep Paghdal}
+\affiliation{\institution{New York University}\country{USA}}
+\author{Prashanth Sreenivasan}
+\affiliation{\institution{New York University}\country{USA}}
+
+\begin{abstract}
+Databases now let users filter rows with natural-language predicates evaluated by a large language model
+(LLM), for example \texttt{AI.IF('this comment contains a threat', comment)}. Calling the LLM on every row
+is expensive, so a common shortcut labels a small random sample with the LLM, trains a cheap
+logistic-regression proxy on sentence embeddings, and runs the proxy over the table. That shortcut breaks
+when matching rows are rare: at 0.3\% positives, 100 random labels usually contain no positive at all.
+We study how to choose which rows to label, on three datasets with human labels (Jigsaw toxicity,
+Banking77 intents, and Amazon reviews at six shares of positives from 50\% to 0.1\%), with paired
+confidence intervals over 10 seeds. A query-seeded \emph{warm start}, which labels the rows most similar to
+a few example sentences first, is the largest effect: it raises Jigsaw threat F1 at 100 labels from 0.03
+to 0.41, while random sampling reaches 0.29 with 1,000 labels. On Amazon reviews it loses to random
+sampling at 100 labels from 50\% down to 5\% positives (by 0.08 to 0.13 F1) and wins at every budget from
+1\% down (by 0.04 to 0.40), which places the break-even share between 5\% and 1\%. A bandit that chooses among embedding models online does not beat the best fixed encoder; pooling the
+encoders' search results in the warm start does help at small budgets. The findings hold with a second,
+independently written set of example sentences. Labels dominate the total cost, so the smarter samplers buy
+proxy quality almost for free.
+\end{abstract}
+
+\maketitle
+
+%% ================================================================================================
+\section{Introduction}
+
+\paragraph{Semantic filters are expensive.} Query engines increasingly expose LLM predicates as SQL
+functions such as \texttt{AI.IF}. Evaluated row by row, a filter over a table of $N$ rows costs $N$ LLM
+calls. At \$0.02 per call, one filter over Jigsaw's 143K-comment pool costs about \$2,900, and each new
+predicate costs the same again.
+
+\paragraph{Proxy models cut that cost, when positives are common.} Chung et al.~\cite{chung2026proxy}
+label a small uniform sample with the LLM, train a logistic regression on precomputed text embeddings, and
+score the whole table with it. They report over 100$\times$ savings with little loss in quality on
+balanced benchmarks.
+
+\paragraph{The shortcut fails for needles.} Many useful predicates match a small fraction of rows:
+threats, hate speech, fraud, a rare customer intent. With 0.3\% positives, a uniform sample of 100 rows
+contains 0.3 positives in expectation. In our runs, 8 of 10 random samples of 100 Jigsaw comments contain
+no threat at all. No proxy can be trained, and the query falls back to the LLM on every row.
+
+\paragraph{Adaptive sampling finds positives, at a price.} LTS~\cite{barbosa2025lts} runs Thompson
+sampling over clusters to find rare positives, retraining a BERT classifier each round.
+SEALS~\cite{coleman2022seals} and AnchorAL~\cite{lesci2024anchoral} search near labeled positives. All of
+them assume either a starting set of known positives or a prevalence high enough for a random first round
+to hit one.
+
+\paragraph{Our question} is how cheaply we can find enough, and varied enough, positives for the proxy.
+We originally hypothesised that the \emph{embedding model itself} is the lever: different encoders rank
+the same rows differently, so a bandit that learns which encoder is most productive should find more
+varied positives than any single encoder. We tested that hypothesis directly and it did not hold. What
+did work was simpler.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{A controlled benchmark} for rare-positive sampling in front of a fixed proxy: frozen
+  splits, an oracle that reveals a label only when a sampler asks for it, the same proxy for every method,
+  and paired bootstrap confidence intervals over test rows and 10 sampler seeds, on three datasets.
+  \item \textbf{Evidence that a query-seeded warm start is what makes LTS-style sampling work at low
+  prevalence} with a cheap logistic-regression proxy, and that writing the query as an \emph{example row}
+  rather than a description matters (22$\times$ more threats retrieved).
+  \item \textbf{A break-even share of positives} on Amazon reviews, between 5\% and 1\%: above it,
+  random sampling already reaches the ceiling, as Chung et al.\ found; below it, the warm start is needed.
+  \item \textbf{A controlled negative result:} a bandit that chooses among embedding models online does not
+  beat the best fixed encoder. Pooling encoders in the warm start helps instead (\emph{combine, don't
+  choose}).
+  \item \textbf{A cost model} showing that labels are nearly the whole bill, so the smarter samplers cost
+  almost nothing extra.
+\end{enumerate}
+
+%% ================================================================================================
+\section{Related work}
+
+\paragraph{Proxy models for LLM queries.} Chung et al.~\cite{chung2026proxy} replace most LLM calls with
+a logistic regression on text embeddings trained from a small LLM-labeled sample, reporting $>$100$\times$
+cost and latency reduction when embeddings are precomputed. They sample uniformly and note that top-$K$
+sampling by query relevance can give a \emph{more} imbalanced sample than random. Our pipeline is theirs,
+with only the sampling step changed.
+
+\paragraph{Adaptive sampling for rare positives.} LTS~\cite{barbosa2025lts} finds wildlife-trafficking ads
+by Thompson sampling~\cite{chapelle2011ts} over topic clusters, rewarding a cluster when retraining on its
+batch improves validation F1, and fine-tuning BERT each round. Its first round picks a cluster at random,
+which works at its prevalence but not at ours. We implement a lighter version (LTS-lite: $k$-means
+clusters, a logistic regression, a ``batch found a positive'' reward) and add a warm start in front of it.
+
+\paragraph{Search around known positives.} SEALS~\cite{coleman2022seals} restricts active-learning
+candidates to nearest neighbours of labeled rows, starting from 5 known positives.
+AnchorAL~\cite{lesci2024anchoral} retrieves neighbours of diverse labeled anchors to avoid the ``missed
+cluster effect''. Both assume the seed positives are given; our warm start has to find them from a query,
+and our varied example sentences target the same missed-cluster problem.
+
+\paragraph{Search before active learning.} Attenberg and Provost~\cite{attenberg2010search} argue that under
+extreme class imbalance, having people \emph{search} for rare-class examples (guided learning) can beat
+relying on active learning alone. Our warm start is an automatic version of that idea.
+%% TODO (Prashanth): read [attenberg2010search] before submission and check this summary.
+
+\paragraph{Where our contribution sits.} Seeding a learner with search results is established practice,
+and the course handout lists seeding the search with the query's embedding as an idea to try. Our
+contribution is the controlled evidence: how large the effect is, at which share of positives it pays,
+what it depends on, and the negative result for choosing encoders online.
+
+%% ================================================================================================
+\section{Problem setup}
+
+\paragraph{Pipeline.} (1) Embed every row; (2) \emph{sample} $B$ rows, the only step we vary; (3) the LLM
+labels them; (4) train the proxy; (5) score every row. The sampler may request $B \in \{100, 250, 500,
+1000\}$ labels. We simulate the LLM with the dataset's human labels: a sampler sees a row's label only
+after requesting it, which every sampler is tested for with a ``spy'' oracle. The proxy, fixed for every
+method, is a logistic regression with balanced class weights on bge-base-en-v1.5~\cite{xiao2023bge}
+embeddings (MiniLM as a robustness check on Jigsaw); its threshold maximises F1 on a validation split. A
+sample with no positive cannot train a proxy; we record F1 = 0 rather than dropping the run. Keeping the
+proxy fixed means every difference in F1 comes from \emph{which rows were labeled}.
+
+\paragraph{Metrics.} Positives found; test F1 at natural prevalence on held-out human labels (also AP).
+Every stochastic sampler runs 10 seeds. To compare two methods we use a \textbf{paired bootstrap}:
+resample the test rows (1,000 times) and the seeds together, recompute both methods' mean F1 on the same
+resample, and report the 95\% interval of the difference; a difference is \emph{significant} when the
+interval excludes 0. The \emph{ceiling} is the proxy trained on every pool label.
+
+% SRC: data/*/splits/split_stats.json
+\begin{table}[t]
+\caption{Datasets. Pool rows are what samplers draw from; val picks the threshold; test is used only for
+reported metrics.}
+\label{tab:data}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Predicate & Positives & Pool / val / test \\
+\midrule
+Jigsaw~\cite{jigsaw2018} & threat; identity\_hate & 0.30\%; 0.88\% & 143K / 16K / 64K \\
+Banking77~\cite{casanueva2020banking77} & 4 intents, one vs rest & $\approx$1.5\% each & 7.8K / 2.0K / 3.3K \\
+Amazon Polarity~\cite{zhang2015charcnn} & the review is negative & 50, 20, 5, 1, 0.5, 0.1\% & 100--200K / 30--60K / 70--140K \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Datasets} (Table~\ref{tab:data}). \emph{Jigsaw} toxic comments are naturally rare; splits are
+frozen after removing exact duplicates and any text shared across splits, and the test set is the official
+scored test set. \emph{Banking77} (via MTEB~\cite{muennighoff2023mteb}) gives nuanced predicates with close
+sibling intents: \texttt{card\_arrival}, \texttt{pending\_card\_payment},
+\texttt{transfer\_not\_received\_by\_recipient} and \texttt{wrong\_exchange\_rate\_for\_cash\_withdrawal}.
+\emph{Amazon Polarity} reproduces Chung et al.'s balanced setting at 50\%; each lower level keeps every
+non-matching review and a fixed nested subset of the matching ones, so the levels differ only in how rare
+the positives are.
+
+\paragraph{Encoders.} all-MiniLM-L6-v2 (384 dimensions) and all-mpnet-base-v2~\cite{song2020mpnet} (768)
+are trained for symmetric similarity~\cite{reimers2019sbert}; bge-base-en-v1.5 (768) for retrieval.
+Embedding Jigsaw's pool takes 47, 225 and 220 seconds on an A100. No encoder is fine-tuned.
+
+%% ================================================================================================
+\section{Samplers}
+
+All samplers return exactly $B$ distinct rows and see labels only through the oracle.
+
+\paragraph{Random.} $B$ rows uniformly at random: the Chung et al.\ baseline.
+
+\paragraph{Query search.} Label the $B$ rows with the highest cosine similarity to a query written as an
+\textbf{example row} (for threat: ``I am going to find you and kill you.'') rather than a description of
+the predicate (``a threat of violence or harm against someone'').
+
+\paragraph{LTS-lite.} Pool rows are clustered once with $k$-means ($k = 50$). Each round, Thompson sampling
+draws from $\mathrm{Beta}(1 + \text{wins}, 1 + \text{losses})$ for every cluster with unlabeled rows, and
+the winning cluster supplies a batch of 25 rows: rows that a logistic regression trained on the labels so
+far predicts positive come first, the rest are random. A cluster wins when its batch contains a positive;
+wins and losses decay by 0.99 per round. Compared with LTS: $k$-means instead of topic clusters, a
+logistic regression instead of BERT, batches of 25 instead of 200, and a ``found a positive'' reward
+instead of ``validation F1 improved''.
+
+\paragraph{Warm start.} Before the first round, label the 75 rows most similar to the example sentence.
+These labels count against the budget and update the bandit like any other batch. Any sampler can follow;
+we test LTS-lite and random rows. \textbf{Varied, pooled warm start:} (sentence, encoder) pairs take turns
+adding their most similar unlabeled rows until 75 are labeled; we test one sentence vs five hand-written
+sentences covering different kinds of the predicate, through one encoder or all three.
+
+\paragraph{Two-level bandit (our original proposal).} Thompson sampling first over encoders, then over
+clusters within the chosen encoder's $k$-means clustering, then a batch as in LTS-lite. Options: labels
+shared across encoders (a labeled row updates its cluster in every encoder), a warm start per encoder, a
+binary or share-of-positives encoder reward, and a flat variant with every (encoder, cluster) pair as one
+arm.
+
+%% ================================================================================================
+\section{Results on Jigsaw}
+
+All results use the bge proxy unless stated; the MiniLM proxy gives the same picture. Ceilings with all
+143K pool labels: threat F1 0.48, identity\_hate 0.52.
+
+% SRC: results/bandit_bge-base-en-v1.5.csv (Prashanth's draft, Table 1)
+\begin{table}[t]
+\caption{Jigsaw: test F1 (mean of 10 seeds) at 100 / 1,000 labels, and positives found at 1,000. Query
+search is deterministic.}
+\label{tab:jigsaw}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{threat} & \multicolumn{3}{c}{identity\_hate} \\
+Method & F1@100 & F1@1k & pos. & F1@100 & F1@1k & pos. \\
+\midrule
+Random & 0.04 & 0.29 & 4 & 0.14 & 0.40 & 11 \\
+Query search (bge) & 0.11 & 0.37 & 218 & 0.27 & 0.41 & 191 \\
+LTS-lite (bge), cold & 0.03 & 0.32 & 29 & 0.06 & 0.44 & 76 \\
+Warm start + random rows & \textbf{0.44} & 0.41 & 57 & 0.31 & 0.38 & 32 \\
+Warm start + LTS-lite (bge) & 0.41 & \textbf{0.48} & 114 & 0.33 & 0.42 & 143 \\
+Warm start + LTS-lite (MiniLM) & 0.35 & 0.42 & 114 & 0.31 & \textbf{0.48} & 153 \\
+Two-level bandit + warm start & 0.41 & 0.46 & 139 & 0.33 & 0.43 & 158 \\
+Ceiling (all pool labels) & \multicolumn{2}{c}{0.48} & 427 & \multicolumn{2}{c}{0.52} & 1,257 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Random sampling fails at low prevalence.} On threat, only 2 of 10 random samples of 100 rows
+contain a positive, and 7 of 10 at 250 and 500. Mean F1 stays at 0.15 or below up to 500 labels and
+reaches 0.29 at 1,000, 60\% of the ceiling (Table~\ref{tab:jigsaw}).
+
+\paragraph{RQ1: do encoders find different positives?} In a retrospective diagnostic with the true labels:
+the 5 richest of 50 clusters hold 69--79\% of all positives while covering 10--13\% of the pool, in every
+encoder. \emph{At the cluster level the encoders mostly agree}: the positives in their top-5 clusters
+overlap with Jaccard 0.70--0.78. \emph{At the query level they disagree}: their top-1,000 rows for the same
+query overlap with Jaccard 0.22--0.29, and on identity\_hate their union finds 283 positives against 174
+for the best single encoder (63\% more; 20\% more on threat). bge is the best single encoder on both
+ceilings, about +0.05 F1 over MiniLM and mpnet. So the encoders are complementary in \emph{what a query
+retrieves} much more than in \emph{how clusters hold positives}, which predicts the RQ3 result.
+
+\paragraph{RQ2: the warm start is the biggest lever.} \emph{Wording matters}: with MiniLM, the query written
+as an example comment finds 179 threats in its top 1,000 rows; the description finds 8. \emph{Query search
+alone trains a mediocre proxy}: on bge it finds 218 threats in 1,000 labels, half of all pool threats, yet
+its proxy scores 0.37, because its positives are alike and its negatives unrepresentative. \emph{Cold
+LTS-lite explores blindly}: at 100 labels it finds 0.2 threats on average and scores 0.03. \emph{The warm
+start fixes it} (Table~\ref{tab:warm}): 75 query-seeded rows give the bandit about 55 threats to start
+from; warm start + LTS-lite reaches F1 0.41 with 100 labels and 0.48 at 1,000, equal to the ceiling.
+On identity\_hate the gain fades by 1,000 labels, where cold LTS-lite has found enough positives on its
+own. Warm variants also cut the seed spread (F1 s.d.\ 0.02--0.04 vs up to 0.17 cold). Cluster search after
+the warm start still helps at large budgets: the two-level bandit with a warm start beats warm start +
+random rows at 1,000 labels (+0.05 on threat, +0.045 on identity\_hate, both significant).
+
+% SRC: results/bandit_pairs_bge-base-en-v1.5.csv (Prashanth's draft, Table 2)
+\begin{table}[t]
+\caption{Jigsaw: warm minus cold start, test F1, paired. Bold: 95\% CI excludes 0.}
+\label{tab:warm}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Follower & Predicate & 100 & 250 & 500 & 1,000 \\
+\midrule
+LTS-lite (bge) & threat & \textbf{+0.37} & \textbf{+0.28} & \textbf{+0.22} & \textbf{+0.15} \\
+LTS-lite (bge) & identity\_hate & \textbf{+0.28} & \textbf{+0.18} & +0.09 & $-$0.03 \\
+LTS-lite (MiniLM) & threat & \textbf{+0.34} & \textbf{+0.31} & \textbf{+0.25} & \textbf{+0.13} \\
+LTS-lite (MiniLM) & identity\_hate & \textbf{+0.22} & \textbf{+0.12} & \textbf{+0.10} & +0.03 \\
+Random rows & threat & \textbf{+0.40} & \textbf{+0.29} & \textbf{+0.27} & \textbf{+0.12} \\
+Random rows & identity\_hate & \textbf{+0.17} & \textbf{+0.13} & +0.02 & $-$0.02 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/paper_choose_vs_combine.png}
+\caption{Jigsaw, choose vs combine: paired F1 differences with 95\% CIs (filled = CI excludes 0), same
+warm start within each row. Choosing an encoder online ties or loses; pooling encoders in the warm start
+helps at small budgets.}
+\label{fig:rq3}
+\end{figure*}
+
+\paragraph{RQ3: choose an encoder, or combine encoders?} (Figure~\ref{fig:rq3}.) With the same warm start,
+the two-level bandit ties single-encoder LTS-lite on bge at every budget on both predicates; so do the flat
+variant and the variant without shared labels. The best encoder depends on the predicate (bge for threat,
+MiniLM for identity\_hate), but the bandit does not learn it: it splits its rounds roughly evenly and
+loses to LTS-lite on MiniLM on identity\_hate at 500 and 1,000 labels ($-$0.042 and $-$0.046). Rewarding
+the share of positives per batch does not fix it. The two exceptions are small: with the MiniLM proxy the
+bandit beats LTS-lite on bge by +0.068 on threat at 100 labels, and LTS-lite on MiniLM by +0.033 on
+identity\_hate at 250.
+\emph{Why choosing fails.} (1) The reward counts positives, but proxy quality follows their variety: on
+identity\_hate at 1,000 labels the bandit finds 167.5 positives for F1 0.44, LTS-lite on MiniLM 152.6 for
+0.47. (2) After the warm start nearly every batch earns the binary reward, whichever encoder proposed it.
+(3) At the cluster level, where the bandit works, the arms look alike (Jaccard 0.70--0.78), with only about
+37 rounds to tell them apart.
+\emph{Combining helps.} A warm start pooled over three encoders and five sentences adds +0.084, +0.052
+and +0.044 F1 on identity\_hate at 100--500 labels, exactly where the encoders' query results differ most;
+with one sentence it adds +0.043 and +0.034 on threat at 100--250. It is not a free win: LTS-lite on bge
+ties in all 16 cells. \textbf{Several encoders help when combined, not when chosen among.}
+
+\paragraph{Variety vs count.} Query search finds the most positives but trains a weaker proxy than
+LTS-lite, and on identity\_hate five varied sentences beat one at 100 labels for every follower (+0.04 to
++0.08) although they find fewer warm positives (17 vs 24). But variety is not free: on threat the extra
+sentences retrieve 40\% fewer threats (33 vs 55) and five sentences tie or lose ($-$0.02 to $-$0.05). Our
+reading: \emph{variety helps when it does not cost many positives}.
+
+%% ================================================================================================
+\section{Results on Banking77 and Amazon Polarity}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_budget.pdf}
+\caption{Test F1 vs label budget (mean of 10 seeds; Banking77 averages its 4 intents) on four tasks. The
+warm start (one example sentence, 75 rows) followed by LTS-lite or random rows reaches most of the ceiling
+with 100 labels; random sampling and cold LTS-lite need far more labels or never get there.}
+\label{fig:budget}
+\end{figure*}
+
+The new datasets use example sentences written by a team member without reading any row (five per
+predicate, close sibling intents noted for Banking77), the same methods, and three-encoder warm starts.
+
+% SRC: results/new_key_pairs_bge-base-en-v1.5.csv, results/new_summary_bge-base-en-v1.5.csv
+\paragraph{Chung et al.\ reproduced.} At 50\% positives, random sampling with 100 labels reaches F1
+0.95 against a ceiling of 0.96: with common positives, random sampling is all a proxy needs.
+
+\paragraph{The warm start transfers.} On Banking77 (1.5\%), warm start + LTS-lite beats cold LTS-lite in
+every intent $\times$ budget cell, significantly in 13 of 16 (+0.22 to +0.59 F1), and with five sentences
+beats random sampling at 100 labels on 3 of 4 intents (+0.17 to +0.34). Cold LTS-lite is worse than random
+here: with no positive to start from, its in-loop proxy explores the wrong clusters. On Amazon at 0.1\%,
+random sampling stays at or below F1 0.12 within 1,000 labels, while the warm start reaches the ceiling
+(0.42) by 250 labels (Figure~\ref{fig:budget}).
+
+% SRC: results/new_key_pairs_bge-base-en-v1.5.csv, question "warm start + LTS vs random"
+\begin{table}[t]
+\caption{Amazon Polarity: warm start + LTS-lite minus random, test F1, by share of positives. Bold: 95\%
+CI excludes 0.}
+\label{tab:breakeven}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Positives & 100 & 250 & 500 & 1,000 \\
+\midrule
+50\% & $\mathbf{-0.08}$ & $\mathbf{-0.03}$ & $\mathbf{-0.01}$ & $\mathbf{-0.00}$ \\
+20\% & $\mathbf{-0.13}$ & $\mathbf{-0.02}$ & $\mathbf{-0.01}$ & $\mathbf{-0.00}$ \\
+5\% & $\mathbf{-0.10}$ & $+0.00$ & $\mathbf{+0.01}$ & $\mathbf{+0.01}$ \\
+1\% & $\mathbf{+0.19}$ & $\mathbf{+0.10}$ & $\mathbf{+0.13}$ & $\mathbf{+0.04}$ \\
+0.5\% & $\mathbf{+0.38}$ & $\mathbf{+0.37}$ & $\mathbf{+0.22}$ & $\mathbf{+0.17}$ \\
+0.1\% & $\mathbf{+0.38}$ & $\mathbf{+0.35}$ & $\mathbf{+0.40}$ & $\mathbf{+0.31}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_breakeven.pdf}
+\caption{Amazon Polarity: F1 as a share of the ceiling vs the share of positives (log scale). Dashed: 90\%
+of the ceiling.}
+\label{fig:breakeven}
+\end{figure}
+
+\paragraph{The break-even share of positives.} Table~\ref{tab:breakeven} and Figure~\ref{fig:breakeven}
+sweep the share of positives. At 50\% and 20\%, random sampling is at the ceiling from 100 labels on, and the
+warm start only skews the sample: it is significantly worse at every budget, by 0.08 to 0.13 F1 at 100
+labels and by less than 0.01 at 1,000. At 5\% it still loses at 100 labels and gains 0.01 later. From 1\%
+down it wins at every budget, and the gap grows as positives get rarer: at 0.5\% and 0.1\%, random
+sampling does not reach 90\% of the ceiling within 1,000 labels, while the warm start does with 100 to
+170. \textbf{The break-even share lies
+between 5\% and 1\% positives.}
+
+\paragraph{What comes after the warm start matters less.} Unlike on Jigsaw, cluster search after the warm
+start does not help on the easier datasets: filling the budget with random rows is as good, and at 100
+labels significantly better on 2 of 4 Banking77 intents and on 5 of 6 Amazon shares. Once the warm
+start has found positives, a random remainder at 1.5\% already contains positives, and they are more varied
+than the rows LTS-lite picks. Five sentences instead of one, and pooling three encoders, show no consistent
+effect on Banking77 (1 of 16 cells significant, and 0 of 16). On Amazon, five sentences help in 4 of 24 cells (all at 100
+or 250 labels, at 5\% to 0.5\% positives), and pooling encoders in 6 of 24, all at 5\% positives and
+above, where it softens the warm start's skew; neither is ever significantly worse.
+
+\paragraph{Robustness to the example sentences.} We re-ran every new-dataset experiment with a second,
+independently written set of example sentences (written by the authors' coding assistant from the
+predicate names only). Across the seven key comparisons, the two sets agree on the outcome (significantly
+better, significantly worse, or no significant difference) in 242 of 280 cells (93 of 112 on Banking77, 149 of 168 on Amazon).
+Only one cell is significant in opposite directions (LTS-lite vs query search, Amazon 0.5\%, 500 labels,
+$-0.05$ vs $+0.04$).
+
+%% ================================================================================================
+\section{Cost model}
+%% Owner: Deep Paghdal. Deep revises and adds the
+%% table-size plot.
+
+The expected cost of one filter query on $N$ rows with method $m$ and $B$ labels is
+\begin{align*}
+C_m ={} & C_{\text{embed},m}(N) + B\,p + C_{\text{sample},m}(B) \\
+        & + C_{\text{train}}(B) + C_{\text{infer}}(N) + f_m(B)\,N\,p,
+\end{align*}
+where $p$ is the price of one LLM label and $f_m(B)$ the share of runs in which no proxy could be trained,
+so the query falls back to the LLM on every row. The baseline is $N p$. Central prices: \$0.02 per label
+(LTS reports about \$40 for 2,000 GPT-4 labels) and \$2.50 per A100 GPU-hour; CPU time is charged at the
+GPU price, an intentional overestimate.
+
+\paragraph{Labels are almost the whole bill.} On Jigsaw ($N$ = 143,354; the LLM on every row costs
+\$2,867), embedding, sampling, training and scoring add at most about \$0.35 per query, against \$2--20 of
+labels. The costliest sampler run uses about \$0.015 of compute: LTS-lite fits a logistic regression in
+milliseconds and runs 1,000 labels in 6--21\,s on 8 CPUs, where LTS retrains BERT every round.
+
+\paragraph{Failures, not samplers, cost money.} At 100 labels on threat, 8 of 10 random runs fall back to
+the LLM: an expected \$2,296, a saving of only 1.25$\times$. Every warm-start method trains a proxy in all
+runs and costs \$2.00 (about 1,430$\times$). At equal budgets all methods cost about the same, so they
+differ in quality per dollar: on threat, warm start + LTS-lite reaches 90\% of the ceiling with about 500
+labels (\$10); random does not within 1,000 (\$20). Pooling encoders pays for itself on identity\_hate:
+about 340 fewer labels to reach 80\% of the ceiling, for \$0.19 more embedding.
+
+\paragraph{Break-even points.} Ignoring compute, a proxy is cheaper than the LLM when $N(1 - f) > B$, so the
+break-even table size is $B / (1 - f)$ rows: small for the warm start ($f \approx 0$) but unbounded for
+random sampling at 0.1\% positives with 100 labels ($f \approx 1$). By share of positives (Section~6):
+at 5\% positives and above, random sampling reaches 90\% of the ceiling with 100 labels and is the
+cheapest correct choice; at 0.5\% and below it does not within 1,000 labels, while the warm start does with
+at most 170 (\$3.40 of labels).
+%% TODO (Deep): the table-size plot, total cost vs N for the LLM alone and each method.
+
+\paragraph{Sensitivity.} If the validation labels used to pick the threshold also came from the LLM, every
+method would pay \$319 more on Jigsaw and savings would fall to about 9$\times$; the ranking of methods
+does not change. Counting runs below 90\% of the ceiling as failures, most runs fail at 100 labels: our
+budgets buy a usable proxy, not a near-ceiling one.
+
+%% ================================================================================================
+\section{Limitations}
+
+\begin{itemize}
+  \item \textbf{No real LLM.} Human labels stand in for the LLM, so label noise and latency are not
+  modelled. LTS reports large quality differences between LLM labelers, so real-LLM results could differ.
+  \item \textbf{Hand-written example sentences.} The warm start depends on wording (22$\times$ between an
+  example and a description). Two independently written sets give the same conclusions on the new
+  datasets, but we did not test LLM-generated sentences.
+  \item \textbf{Diversity is measured only indirectly}, by an embedding spread; ``variety beats count'' is
+  inferred from F1 patterns, not verified subtype coverage.
+  \item \textbf{Low ceilings on Jigsaw.} A logistic regression on frozen embeddings reaches only F1
+  0.48--0.52 with every pool label, which leaves little room to separate the best methods.
+  \item \textbf{Validation labels are free} in our setup (Section~7).
+  \item \textbf{Multiple comparisons.} We report many paired comparisons without correction.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+At low prevalence, the sampling step decides whether a proxy model works at all. Random sampling, the
+default in current proxy pipelines, cannot train a proxy in most runs at 100 labels on a 0.3\% predicate.
+Starting the search from a query written like an example row, then letting a cheap cluster bandit or
+random rows fill the rest, trains a proxy at ceiling quality on Jigsaw threat with 1,000 labels and at
+85\% of the ceiling with 100, for a few cents of compute. The effect transfers to Banking77 and to Amazon
+reviews, where it pays below roughly 1--5\% positives. Our original hypothesis, that a bandit can
+learn which embedding model to search in, did not hold; pooling encoders and example sentences in the warm
+start is the better way to use them.
+
+\emph{Future work:} a reward aligned with proxy quality; search around positives already found after the
+warm start; LLM-generated example sentences and a real LLM labeler checked against human labels; picking
+the threshold with fewer labels; a direct measure of positive subtypes.
+
+\paragraph{Reproducibility.} Code, frozen splits, every run (one CSV row per method, predicate, budget and
+seed) and the scripts that produce each table and figure are in the project repository; the test suite
+checks leakage, splits and sampler correctness.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

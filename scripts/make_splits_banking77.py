@@ -19,7 +19,7 @@ from sklearn.model_selection import train_test_split
 
 SEED = 42
 VAL_FRAC, TEST_FRAC = 0.15, 0.25
-# Proposed predicates (docs/13): common enough for >= 37 test positives, each with a close sibling intent.
+# Predicates: common enough for >= 37 test positives, each with a close sibling intent.
 REPORT = ["card_arrival", "pending_card_payment", "transfer_not_received_by_recipient",
           "wrong_exchange_rate_for_cash_withdrawal"]
 

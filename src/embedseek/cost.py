@@ -1,8 +1,8 @@
-"""Cost model for one filter query (Direction E; definition in docs/15_cost_model.md).
+"""Cost model for one filter query (Direction E; see the paper's cost section).
 
 C_m(N, B) = C_embed + B * p_label + C_sample + C_train + C_infer + f * N * p_label
 
-Prices are assumptions with a low / central / high range (docs/15 §3). Compute is charged per
+Prices are assumptions with a low / central / high range. Compute is charged per
 second at the A100 hourly price, which overstates CPU work on purpose.
 """
 import numpy as np

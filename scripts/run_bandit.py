@@ -12,7 +12,7 @@ Rows written (sampler / variant):
 - hier_lts / {share,noshare}+{cold,warm}:  the two-level bandit and its ablations
 - hier_lts / share+{cold,warm}+rate:        the same, encoder level rewarded by positives / batch
 - flat_lts / share+{cold,warm}:    every (encoder, cluster) pair as one arm: is the hierarchy needed?
-The query is the comment-like one from run_baselines.py, embedded by each encoder (no bge instruction: docs/10).
+The query is the comment-like one from run_baselines.py, embedded by each encoder (no bge instruction prefix).
 `encoder_rounds` counts the rounds each encoder proposed, in the order MiniLM|mpnet|bge.
 
 Writes results/bandit_<proxy>.csv (one row per run) and results/bandit_pairs_<proxy>.csv: for every pair of
